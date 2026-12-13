@@ -80,9 +80,9 @@ const samples = {
     setting: "Parking rate",
     initial: 0,
     variants: [0,10,20].map(fee => ({
-      label: fee ? `$${fee}/day` : "Free",
-      quote: fee ? `Guest parking costs $${fee} a day.` : "Guest parking is free.",
-      answer: fee ? `No, parking costs $${fee} a day for guests.` : "Yes, you can park for free during your stay."
+      label: fee ? `£${fee}/day` : "Free",
+      quote: fee ? `Guest parking costs £${fee} a day.` : "Guest parking is free.",
+      answer: fee ? `No, parking costs £${fee} a day for guests.` : "Yes, you can park for free during your stay."
     })),
     context: "Register your license plate at reception when you check in."
   },
@@ -426,7 +426,7 @@ const copy = find(".copy-request");
 const copyStatus = find("#copy-status");
 const email = find('.contact-info a[href^="mailto:"]').href;
 const whatsapp = find('.contact-info a[href^="https://wa.me/"]').href;
-const usd = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD", maximumFractionDigits:0});
+const gbp = new Intl.NumberFormat("en-GB", {style:"currency", currency:"GBP", maximumFractionDigits:0});
 let estimateText = "";
 
 function estimate() {
@@ -442,7 +442,7 @@ function estimate() {
   find(".line-items").replaceChildren(...selected.map((input,index) => {
     const row = document.createElement("li");
     const price = document.createElement("span");
-    price.textContent = usd.format(input.dataset.setup);
+    price.textContent = gbp.format(input.dataset.setup);
     row.append(names[index],price);
     return row;
   }));
@@ -452,11 +452,11 @@ function estimate() {
   else {
     const from = document.createElement("small");
     from.textContent = "From ";
-    setupTotal.append(from, usd.format(setup));
+    setupTotal.append(from, gbp.format(setup));
   }
-  find("#monthly-total").textContent = monthly ? usd.format(monthly) : "—";
-  const recurring = monthly ? ` plus ${usd.format(monthly)} per month` : "";
-  estimateText = `Hi Arvioflo, could you send me a quote for the following?\n\n${names.map(name => "• " + name).join("\n")}\n\nI saw a starting estimate of ${usd.format(setup)} USD${recurring}. What details do you need from me?`;
+  find("#monthly-total").textContent = monthly ? gbp.format(monthly) : "—";
+  const recurring = monthly ? ` plus ${gbp.format(monthly)} per month` : "";
+  estimateText = `Hi Arvioflo, could you send me a quote for the following?\n\n${names.map(name => "• " + name).join("\n")}\n\nI saw a starting estimate of ${gbp.format(setup)}${recurring}. What details do you need from me?`;
 }
 
 rates.addEventListener("change", estimate);
