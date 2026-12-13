@@ -1,242 +1,185 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arvioflo — AI Assistants for Business</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
-  <style>
-    *,::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{
-      --bg:#09090b;--surface:#131316;--surface-2:#1a1a1f;
-      --border:rgba(255,255,255,0.06);--border-hi:rgba(255,255,255,0.10);
-      --text:#e4e4e7;--text-dim:#a1a1aa;--text-muted:#71717a;
-      --white:#fafafa;
-      --accent:#38bdf8;
-    }
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
-    nav{display:flex;justify-content:space-between;align-items:center;padding:0 48px;height:60px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;background:rgba(9,9,11,0.92);backdrop-filter:blur(16px)}
-    .logo{display:flex;align-items:center;text-decoration:none}
-    .logo img{height:104px;width:auto}
-    .nav-center{display:flex;gap:8px;align-items:center}
-    .nav-center a{color:var(--text-muted);text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 14px;border-radius:6px;transition:color .2s,background .2s}
-    .nav-center a:hover{color:var(--white);background:rgba(255,255,255,0.04)}
-    .nav-right{display:flex;align-items:center}
-    .nav-cta{color:var(--white);background:var(--surface-2);border:1px solid var(--border-hi);padding:7px 18px;border-radius:6px;font-size:13px;font-weight:500;text-decoration:none;transition:background .2s}
-    .nav-cta:hover{background:rgba(255,255,255,0.08)}
-    .hero{max-width:740px;margin:0 auto;padding:110px 48px 80px;text-align:center}
-    .hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(38px,5.2vw,60px);line-height:1.12;letter-spacing:-1px;color:var(--white);margin-bottom:24px}
-    .hero h1 em{font-style:italic;color:var(--accent)}
-    .hero p{font-size:17px;color:var(--text-dim);line-height:1.75;max-width:500px;margin:0 auto}
-    .divider{border:none;height:1px;background:var(--border);margin:0 48px}
-    section{max-width:900px;margin:0 auto;padding:88px 48px}
-    .s-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px}
-    .s-heading{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.15;letter-spacing:-0.3px;color:var(--white);margin-bottom:16px;max-width:500px}
-    .s-body{font-size:15px;color:var(--text-dim);line-height:1.75;max-width:520px}
-    .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:40px}
-    .service-card{background:var(--surface);padding:30px 26px}
-    .service-card h3{font-size:15px;font-weight:600;color:var(--white);margin-bottom:8px}
-    .service-card p{font-size:14px;color:var(--text-dim);line-height:1.7}
-    .process-list{margin-top:40px;display:flex;flex-direction:column}
-    .process-item{display:flex;gap:24px;padding:26px 0;border-bottom:1px solid var(--border)}
-    .process-item:last-child{border-bottom:none}
-    .p-num{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text-muted);min-width:32px;padding-top:2px}
-    .p-content h3{font-size:15px;font-weight:600;color:var(--white);margin-bottom:4px}
-    .p-content p{font-size:14px;color:var(--text-dim);line-height:1.7}
-    .pricing-container{margin-top:40px;max-width:480px}
-    .pricing-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
-    .pricing-header{padding:32px 30px 24px;border-bottom:1px solid var(--border)}
-    .pricing-name{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:16px}
-    .pricing-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-    .pricing-label{font-size:14px;color:var(--text-dim)}
-    .pricing-value{font-family:'DM Serif Display',serif;font-size:28px;color:var(--white)}
-    .pricing-value span{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-muted);font-weight:400}
-    .pricing-note{font-size:13px;color:var(--text-muted);margin-top:4px}
-    .pricing-body{padding:24px 30px}
-    .pricing-features{list-style:none;display:flex;flex-direction:column;gap:12px}
-    .pricing-features li{font-size:14px;color:var(--text-dim);display:flex;align-items:flex-start;gap:10px}
-    .pricing-features li::before{content:'';width:5px;height:5px;background:var(--accent);border-radius:50%;flex-shrink:0;margin-top:8px}
-    .pricing-cta{display:block;text-align:center;padding:12px;margin:20px 30px 28px;background:var(--surface-2);border:1px solid var(--border-hi);border-radius:8px;color:var(--white);text-decoration:none;font-size:14px;font-weight:500;transition:background .2s}
-    .pricing-cta:hover{background:rgba(255,255,255,0.08)}
-    .about-text{font-size:15px;color:var(--text-dim);line-height:1.8;max-width:560px;margin-top:16px}
-    .about-text + .about-text{margin-top:16px}
-    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-    .contact-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px 22px}
-    .contact-card-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
-    .contact-card-value{font-size:15px;color:var(--white);text-decoration:none;display:block}
-    a.contact-card-value:hover{color:var(--accent)}
-    footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;justify-content:space-between;align-items:center}
-    footer p{font-size:12px;color:var(--text-muted)}
-    footer . img{height:88px}
-    @media(max-width:768px){
-      nav{padding:0 20px}
-      .nav-center{display:none}
-      .hero{padding:80px 20px 60px}
-      section{padding:60px 20px}
-      .divider{margin:0 20px}
-      .services-grid{grid-template-columns:1fr}
-      .pricing-container{max-width:100%}
-      .contact-grid{grid-template-columns:1fr}
-      footer{flex-direction:column;gap:12px;text-align:center;padding:24px 20px}
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arvioflo is a Famagusta, North Cyprus studio building websites, AI chat widgets and WhatsApp assistants that answer customer questions using your business documents.">
+  <meta name="theme-color" content="#09090b">
+  <title>Arvioflo — AI assistants trained on your business</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/dm-serif.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/dm-serif-italic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
 </head>
-<body>
-
-<nav>
-  <a class="logo" href="#"><img src="logo-removebg-preview.png" alt="Arvioflo"></a>
-  <div class="nav-center">
-    <a href="#services">Services</a>
-    <a href="#process">Process</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#about">About</a>
-  </div>
-  <div class="nav-right">
-    <a href="#contact" class="nav-cta">Get in touch</a>
-  </div>
-</nav>
-
-<section class="hero">
-  <h1>AI assistants trained on <em>your business</em></h1>
-  <p>We build custom chatbots that answer your customers' questions using your own documents, products, and data. Accurate, multilingual, available around the clock.</p>
-</section>
-
-<hr class="divider">
-
-<section id="services">
-  <p class="s-label">Services</p>
-  <h2 class="s-heading">What we build</h2>
-  <p class="s-body">AI chatbots grounded in your company's real information. No generic answers, no hallucinations — only what you've provided.</p>
-  <div class="services-grid">
-    <div class="service-card">
-      <h3>Custom knowledge base</h3>
-      <p>We process your documents — catalogs, specs, FAQs — and build a retrieval system so the AI answers from your data, not the internet.</p>
-    </div>
-    <div class="service-card">
-      <h3>Multilingual responses</h3>
-      <p>The assistant responds in whatever language the customer writes. English, Turkish, Arabic, Russian, and more — no separate configuration needed.</p>
-    </div>
-    <div class="service-card">
-      <h3>Website widget</h3>
-      <p>A lightweight chat widget that embeds into your existing site. No redesign, no complex integration — a single code snippet and it's live.</p>
-    </div>
-    <div class="service-card">
-      <h3>Hosting and maintenance</h3>
-      <p>We run the infrastructure, monitor performance, and keep the knowledge base current. When your information changes, we update it.</p>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<section id="process">
-  <p class="s-label">Process</p>
-  <h2 class="s-heading">How we work</h2>
-  <div class="process-list">
-    <div class="process-item">
-      <div class="p-num">1</div>
-      <div class="p-content">
-        <h3>You share your materials</h3>
-        <p>Product specs, company info, FAQs, support documents — whatever your customers ask about. We accept PDFs, docs, spreadsheets, or plain text.</p>
-      </div>
-    </div>
-    <div class="process-item">
-      <div class="p-num">2</div>
-      <div class="p-content">
-        <h3>We build the assistant</h3>
-        <p>We structure your documents, configure the AI's behavior and response rules, and tailor the assistant to your brand.</p>
-      </div>
-    </div>
-    <div class="process-item">
-      <div class="p-num">3</div>
-      <div class="p-content">
-        <h3>We integrate it</h3>
-        <p>A small snippet goes into your website. The widget appears, connected to your knowledge base, ready for your customers.</p>
-      </div>
-    </div>
-    <div class="process-item">
-      <div class="p-num">4</div>
-      <div class="p-content">
-        <h3>We maintain it</h3>
-        <p>Hosting, monitoring, and updates are handled by us. When something changes on your end, we reflect it in the system.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<section id="pricing">
-  <p class="s-label">Pricing</p>
-  <h2 class="s-heading">Simple, transparent pricing</h2>
-  <p class="s-body">One plan. No tiers, no hidden fees. You pay for setup once, then a flat monthly rate for hosting and maintenance.</p>
-  <div class="pricing-container">
-    <div class="pricing-card">
-      <div class="pricing-header">
-        <div class="pricing-name">AI Assistant Widget</div>
-        <div class="pricing-row">
-          <div class="pricing-label">One-time setup</div>
-          <div class="pricing-value">$400</div>
+<body id="top">
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5L13.5 2v6.5H20"/><path d="M8 13h8M8 17h6"/></symbol>
+    <symbol id="returns" viewBox="0 0 24 24"><path d="M4 9h11a6 6 0 0 1 0 12h-4M9 3 3 9l6 6"/></symbol>
+    <symbol id="shipping" viewBox="0 0 24 24"><path d="M3 17H1.5V5H15v12H8m7-9h4.5l3 5v4H21m-6 0h1"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="installation" viewBox="0 0 24 24"><path d="M21 6.5a6 6 0 0 1-7.6 7.7l-6.9 6.9a2.55 2.55 0 0 1-3.6-3.6l6.9-6.9A6 6 0 0 1 17.5 3l-4 4 3.5 3.5z"/></symbol>
+    <symbol id="checkin" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 9-9M17 6l3 3m-6 0 2 2"/></symbol>
+    <symbol id="breakfast" viewBox="0 0 24 24"><path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V8Zm14 1h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2M3 22h15"/></symbol>
+    <symbol id="parking" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></symbol>
+    <symbol id="viewing" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="rent" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="M18.1 10.4A5 5 0 1 1 10.4 18M7 6h1v4m8.7 4.4.7.7-2.8 2.8"/></symbol>
+  <symbol id="deposit" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h3"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+  </svg>
+  <header class="wrap topbar">
+    <a class="brand" href="#top"><img src="assets/logo-removebg-preview.png" alt="Arvioflo"></a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a></nav>
+    <a class="contact-link" href="#contact">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">AI assistants<br>trained on<br><em>your business.</em></h1>
+        <p>Turn your FAQs, product guides, and policies into answers customers can check.</p>
+        <div class="actions">
+          <a class="button" href="#demo" id="try">Try a sample answer <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="#pricing">See pricing</a>
         </div>
-        <div class="pricing-row">
-          <div class="pricing-label">Monthly maintenance</div>
-          <div class="pricing-value">$100 <span>/ month</span></div>
+      </div>
+      <div id="demo" role="region" aria-label="Sample demo of a customer support answer">
+        <div class="modes" role="radiogroup" aria-label="Sample business">
+          <label><input type="radio" name="business" value="store" checked><span>Online Store</span></label>
+          <label><input type="radio" name="business" value="hotel"><span>Hotel</span></label>
+          <label><input type="radio" name="business" value="realestate"><span>Real Estate</span></label>
         </div>
-        <div class="pricing-note">Billed monthly. Cancel anytime.</div>
+        <div class="scene">
+          <div class="stack" role="group" aria-label="Sample documents"></div>
+          <div class="chat">
+            <div class="chat-head">
+              <strong>arvioflo</strong><span>Sample demo</span>
+            </div>
+            <div class="conversation" aria-live="polite" aria-atomic="true">
+              <p class="question"></p>
+              <p class="answer"><span class="target" aria-hidden="true"></span><span class="response"></span></p>
+            </div>
+            <div class="citation">
+              Source
+              <button type="button" class="source" aria-expanded="false" aria-controls="excerpt">
+                <svg aria-hidden="true"><use href="#file"/></svg>
+                <span></span>
+                <svg aria-hidden="true"><use href="#down"/></svg>
+              </button>
+              <div id="excerpt" hidden>
+                <strong></strong>
+                <button type="button" aria-label="Close excerpt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+                <p></p>
+              </div>
+              <button class="edit-sample" type="button" aria-controls="editor" aria-expanded="false" aria-label="Edit sample">
+                <svg aria-hidden="true"><use href="#pen"/></svg><span>Edit</span>
+              </button>
+            </div>
+            <div class="choices" role="group" aria-label="Try a question"></div>
+            <div id="editor" hidden>
+              <div class="editor-heading">
+                <strong id="setting"></strong>
+                <button type="button" class="reset-sample">Reset</button>
+              </div>
+              <div class="options" role="group" aria-labelledby="setting"></div>
+            </div>
+          </div>
+          <svg class="wire" aria-hidden="true"><path pathLength="1"/><circle r="4"/><circle r="4"/></svg>
+        </div>
       </div>
-      <div class="pricing-body">
-        <ul class="pricing-features">
-          <li>Custom AI chatbot trained on your documents</li>
-          <li>Embeddable widget for your website</li>
-          <li>Multilingual support</li>
-          <li>Cloud hosting and infrastructure</li>
-          <li>Knowledge base updates as needed</li>
-          <li>Ongoing technical support</li>
-        </ul>
+    </section>
+    <section class="block" id="process">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>You share your materials</h3><p>Send your product specs, company information, FAQs, and support documents. We accept PDFs, docs, spreadsheets, or plain text.</p></li>
+        <li><h3>We build the assistant</h3><p>We structure your documents, configure how the assistant responds, and tailor it to your brand.</p></li>
+        <li><h3>We integrate it</h3><p>A small snippet of code adds the chat widget to your website and connects it to your knowledge base.</p></li>
+        <li><h3>We maintain it</h3><p>We handle hosting, monitoring, and updates. When your information changes, we update the knowledge base.</p></li>
+      </ol>
+    </section>
+    <section class="block split" id="services">
+      <div>
+        <h2>What we build</h2>
+        <p>Arvioflo is a small studio in Famagusta, North Cyprus. We build websites, AI chat widgets, and WhatsApp assistants.</p>
+        <p>Our assistants find answers in your catalogs, product guides, and FAQs. They can reply in English, Turkish, Arabic, Russian, and other languages.</p>
       </div>
-      <a href="#contact" class="pricing-cta">Get in touch to start</a>
+      <dl class="services">
+        <div><dt>Website AI Assistant Widget</dt><dd>Add a chat widget to your site so visitors can ask questions and check the answers against your FAQs, product guides, and policies.</dd></div>
+        <div><dt>WhatsApp AI Assistant</dt><dd>Customers can ask about products, opening hours, or policies in WhatsApp and get answers drawn from your business documents.</dd></div>
+        <div><dt>Websites</dt><dd>We design and build mobile-friendly websites that explain what you offer, showcase your work, and make it easy to get in touch.</dd></div>
+      </dl>
+    </section>
+    <section class="block split" id="pricing">
+      <div>
+        <h2>Pricing</h2>
+        <p id="price-note">Select services for an estimate in USD.</p>
+        <fieldset class="rates" aria-label="Project services" aria-describedby="price-note">
+          <label>
+            <input type="checkbox" name="widget" data-setup="150" checked>
+            <span class="rate-name">Website AI Assistant Widget</span>
+            <span>From <strong>$150</strong> per widget</span>
+            <span>One chat widget on your existing site, connected to your business documents.</span>
+          </label>
+          <label>
+            <input type="checkbox" name="whatsapp" data-setup="500" data-monthly="100">
+            <span class="rate-name">WhatsApp AI Assistant</span>
+            <span>From <strong>$500</strong> setup + <strong>$100</strong> / month</span>
+            <span>One WhatsApp number with hosting and maintenance. Messaging fees are separate.</span>
+          </label>
+          <label>
+            <input type="checkbox" name="website" data-setup="800">
+            <span class="rate-name">Website</span>
+            <span>From <strong>$800</strong> per site</span>
+            <span>Design and development for up to five pages. Domain and hosting are separate.</span>
+          </label>
+        </fieldset>
+      </div>
+      <div class="plan">
+        <div class="plan-heading">
+          <h3>Your estimate</h3>
+          <button type="button" class="clear-services">Clear</button>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <ul class="line-items"></ul>
+          <p class="empty-selection" hidden>Select a service to get started.</p>
+          <dl>
+            <div><dt>One-time cost</dt><dd id="setup-total"></dd></div>
+            <div><dt>Monthly cost</dt><dd id="monthly-total"></dd></div>
+          </dl>
+        </div>
+        <p>We’ll confirm the scope and final price with you before work begins.</p>
+        <button type="button" class="button" id="request-quote" aria-haspopup="dialog">Request a quote <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="block split" id="contact">
+      <div>
+        <h2>Let’s discuss your project</h2>
+        <p>Tell us what you’d like to build and how your customers will use it. We’ll talk through the scope and pricing with you.</p>
+      </div>
+      <dl class="contact-info">
+        <div><dt>Email</dt><dd><a href="mailto:info@arvioflo.com">info@arvioflo.com</a></dd></div>
+        <div><dt>WhatsApp / Phone</dt><dd><a href="https://wa.me/905344282144" target="_blank" rel="noopener noreferrer">+90 534 428 21 44</a></dd></div>
+        <div><dt>Location</dt><dd>Famagusta, North Cyprus</dd></div>
+      </dl>
+    </section>
+  </main>
+  <dialog id="quote" aria-labelledby="quote-title">
+    <button type="button" class="close-quote" aria-label="Close quote request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2 id="quote-title">Request a quote</h2>
+    <label for="draft">Your message</label>
+    <textarea id="draft" rows="10" maxlength="900" aria-describedby="draft-note"></textarea>
+    <p id="draft-note">Edit your request here, then send it from WhatsApp or your email app.</p>
+    <div class="quote-actions">
+      <a class="button" id="quote-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="contact-link" id="quote-email">Email <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="copy-request" type="button"><svg aria-hidden="true"><use href="#copy"/></svg>Copy</button>
     </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<section id="about">
-  <p class="s-label">About</p>
-  <h2 class="s-heading">Who we are</h2>
-  <p class="about-text">Arvioflo is a small AI automation studio based in Istanbul. We build RAG-based chatbots — AI assistants that draw from your company's own documents and data to answer customer questions accurately.</p>
-  <p class="about-text">We work directly with each client to make sure the assistant reflects their business. Our goal isn't to replace your team — it's to handle the repetitive questions so your people can focus on work that requires a human.</p>
-</section>
-
-<hr class="divider">
-
-<section id="contact">
-  <p class="s-label">Contact</p>
-  <h2 class="s-heading">Let's discuss your project</h2>
-  <p class="s-body">If you're considering an AI assistant for your business, we'd be glad to talk through what that would look like.</p>
-  <div class="contact-grid">
-    <div class="contact-card">
-      <div class="contact-card-label">Email</div>
-      <a href="mailto:info@arvioflo.com" class="contact-card-value">info@arvioflo.com</a>
-    </div>
-    <div class="contact-card">
-      <div class="contact-card-label">WhatsApp / Phone</div>
-      <a href="https://wa.me/905344282144" target="_blank" class="contact-card-value">+90 534 428 21 44</a>
-    </div>
-    <div class="contact-card">
-      <div class="contact-card-label">Location</div>
-      <div class="contact-card-value">Istanbul, Turkey</div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <a class="logo" href="#"><img src="logo-removebg-preview.png" alt="Arvioflo"></a>
-  <p>© 2026 Arvioflo</p>
-</footer>
-
+    <div role="status" id="copy-status"></div>
+  </dialog>
+  <footer class="wrap"><a href="#top" class="brand"><img src="assets/logo-removebg-preview.png" alt="Arvioflo"></a><span>© 2026 Arvioflo</span></footer>
 </body>
 </html>
