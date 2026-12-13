@@ -29,7 +29,10 @@ svg {width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;str
 nav,.contact-link,.button,.actions {display:flex;align-items:center}
 nav {gap:clamp(36px,4.5vw,75px)}
 nav a {padding-block:12px}
-.contact-link {justify-self:end;border:1.3px solid var(--blue);border-radius:.56em;gap:.8em;padding:.58em 1.17em}
+.top-actions {justify-self:end;display:flex;align-items:center;gap:.7em}
+.lang-toggle {font:inherit;font-size:.82em;font-weight:600;letter-spacing:.04em;color:var(--muted);border:1.3px solid var(--rule);border-radius:.56em;min-width:44px;min-height:44px;padding:0 .8em;background:none;cursor:pointer}
+.lang-toggle:hover,.lang-toggle:focus-visible {color:white;border-color:var(--blue)}
+.contact-link {border:1.3px solid var(--blue);border-radius:.56em;gap:.8em;padding:.58em 1.17em}
 .contact-link svg {transform:rotate(-45deg);color:var(--blue);width:1.06em}
 .hero {display:grid;grid-template-columns:37.8% 62.2%;align-items:center;padding-block:clamp(44px,3.5vw,62px) clamp(72px,6.25vw,106px)}
 .intro {position:relative;z-index:1}
