@@ -2,130 +2,152 @@
 
 // The three demos use fictional passages stored entirely on this page.
 const modes = {
-  store: ["returns", "shipping", "installation"],
+  rental: ["dailyrate", "age", "airport"],
   hotel: ["checkin", "breakfast", "parking"],
   realestate: ["viewing", "rent", "deposit"]
 };
-const samples = {
-  returns: {
-    label: "Returns",
-    title: "Returns policy",
-    question: "Can I return this after 14 days?",
-    setting: "Return window",
-    initial: 1,
-    variants: [7,30,60].map(days => ({
-      label: `${days} days`,
-      quote: `Returns accepted within ${days} days.`,
-      answer: days < 14
-        ? `No, the ${days}-day return window has passed.`
-        : `Yes, this item can be returned within ${days} days.`
-    })),
-    context: "Keep your receipt and include it with the item."
-  },
-  shipping: {
-    label: "Shipping",
-    title: "Shipping FAQ",
-    question: "How long does shipping take?",
-    setting: "Delivery time",
-    initial: 1,
-    variants: ["1–2", "3–5", "5–7"].map(days => ({
-      label: `${days} days`,
-      quote: `Delivery takes ${days} business days.`,
-      answer: `Standard shipping takes ${days} business days.`
-    })),
-    context: "This estimate applies to standard shipping after dispatch."
-  },
-  installation: {
-    label: "Installation",
-    title: "Product guide",
-    question: "Do I need tools for installation?",
-    setting: "Tools required",
-    initial: 0,
-    variants: [
-      {label:"No tools", quote:"No tools needed for installation.", answer:"No, you can install it by hand without tools.", context:"Align the tabs and press the two halves together until they click."},
-      {label:"Hex key", quote:"Use a hex key for installation.", answer:"Yes, you’ll need a hex key for the bolts.", context:"Line up the base and tighten both bolts."},
-      {label:"Wrench", quote:"Use a wrench for installation.", answer:"Yes, you’ll need a wrench to fit the base.", context:"Fit the base and tighten both nuts."}
-    ]
-  },
-  checkin: {
-    label: "Check-in",
-    title: "Arrival guide",
-    question: "What time can I check in?",
-    setting: "Check-in time",
-    initial: 1,
-    variants: [1,3,5].map(hour => ({
-      label: `${hour} pm`,
-      quote: `Check-in starts at ${hour} pm.`,
-      answer: `You can check in from ${hour} pm on your arrival day.`
-    })),
-    context: "If you arrive early, the front desk can store your bags."
-  },
-  breakfast: {
-    label: "Breakfast",
-    title: "Dining hours",
-    question: "When is breakfast served?",
-    setting: "Breakfast hours",
-    initial: 1,
-    variants: [6,7,8].map(hour => ({
-      label: `${hour}–${hour + 3} am`,
-      quote: `Breakfast runs from ${hour} to ${hour + 3} am.`,
-      answer: `Breakfast is served daily from ${hour} to ${hour + 3} am.`
-    })),
-    context: "The buffet is open daily in the ground-floor dining room."
-  },
-  parking: {
-    label: "Parking",
-    title: "Parking policy",
-    question: "Is parking free for guests?",
-    setting: "Parking rate",
-    initial: 0,
-    variants: [0,10,20].map(fee => ({
-      label: fee ? `£${fee}/day` : "Free",
-      quote: fee ? `Guest parking costs £${fee} a day.` : "Guest parking is free.",
-      answer: fee ? `No, parking costs £${fee} a day for guests.` : "Yes, you can park for free during your stay."
-    })),
-    context: "Register your license plate at reception when you check in."
-  },
-  viewing: {
-    label: "Viewings",
-    title: "Viewing schedule",
-    question: "Can I view the apartment on Sunday?",
-    setting: "Viewing days",
-    initial: 1,
-    variants: [
-      {label:"Mon–Fri", quote:"Viewings: Mon–Fri, 10 am–6 pm.", answer:"Sorry, we only do viewings Monday to Friday, 10 am to 6 pm. Shall I book you in for Monday?"},
-      {label:"Mon–Sat", quote:"Viewings: Mon–Sat, 10 am–6 pm.", answer:"We don’t do viewings on Sunday, but Saturday is open from 10 am to 6 pm. Shall I book a time?"},
-      {label:"Every day", quote:"Viewings: daily, 10 am–6 pm.", answer:"Yes, Sunday viewings are available from 10 am to 6 pm. What time suits you?"}
-    ],
-    context: "Send us your name and preferred time on WhatsApp and an agent will confirm."
-  },
-  rent: {
-    label: "Rent",
-    title: "Listing: 2+1 apartment",
-    question: "How much is the rent for the 2+1 near the university?",
-    setting: "Monthly rent",
-    initial: 1,
-    variants: [400,500,600].map(rent => ({
-      label: `£${rent}`,
-      quote: `Monthly rent: £${rent}, furnished.`,
-      answer: `The 2+1 near the university is £${rent} a month, fully furnished.`
-    })),
-    context: "Electricity and water are paid by the tenant. Internet is included."
-  },
-  deposit: {
-    label: "Deposit",
-    title: "Rental terms",
-    question: "How much deposit do I need to pay?",
-    setting: "Deposit",
-    initial: 0,
-    variants: [1,2,3].map(months => ({
-      label: months === 1 ? "1 month" : `${months} months`,
-      quote: `Deposit: ${months === 1 ? "one month’s" : months + " months’"} rent.`,
-      answer: `The deposit is ${months === 1 ? "one month’s" : months + " months’"} rent, returned when you move out.`
-    })),
-    context: "The deposit is refunded at the end of the contract after the property check."
-  }
-};
+const i18n = window.arvioI18n ?? {lang: "en", t: en => en};
+const t = i18n.t;
+
+// Rebuilt whenever the language changes, so every sample reads in the visitor's language.
+function makeSamples() {
+  return {
+    dailyrate: {
+      label: t("Daily rate", "Günlük fiyat"),
+      title: t("Price list", "Fiyat listesi"),
+      question: t("How much is a small automatic car per day?", "Küçük otomatik bir araç günlük ne kadar?"),
+      setting: t("Daily rate", "Günlük fiyat"),
+      initial: 1,
+      variants: [20,25,30].map(price => ({
+        label: `£${price}`,
+        quote: t(`Small automatic: £${price} per day.`, `Küçük otomatik: günlük £${price}.`),
+        answer: t(`A small automatic car is £${price} a day, with insurance included.`,
+                  `Küçük otomatik bir araç sigorta dahil günlük £${price}.`)
+      })),
+      context: t("Rentals of 7 days or more get a 10% discount.", "7 gün ve üzeri kiralamalarda %10 indirim uygulanır.")
+    },
+    age: {
+      label: t("Driver age", "Sürücü yaşı"),
+      title: t("Rental requirements", "Kiralama şartları"),
+      question: t("Can I rent a car if I’m 21?", "21 yaşındayım, araç kiralayabilir miyim?"),
+      setting: t("Minimum age", "En düşük yaş"),
+      initial: 0,
+      variants: [21,23,25].map(age => ({
+        label: t(`${age}+`, `${age}+`),
+        quote: t(`Drivers must be at least ${age} years old.`, `Sürücü en az ${age} yaşında olmalıdır.`),
+        answer: age <= 21
+          ? t("Yes, you can rent a car from age 21.", "Evet, 21 yaşından itibaren araç kiralayabilirsiniz.")
+          : t(`Sorry, drivers must be at least ${age} years old.`, `Üzgünüz, sürücünün en az ${age} yaşında olması gerekiyor.`)
+      })),
+      context: t("You need a driving licence held for at least 2 years.", "En az 2 yıllık ehliyet gereklidir.")
+    },
+    airport: {
+      label: t("Airport", "Havalimanı"),
+      title: t("Delivery options", "Teslimat seçenekleri"),
+      question: t("Can you bring the car to Ercan Airport?", "Aracı Ercan Havalimanı’na getirebilir misiniz?"),
+      setting: t("Airport delivery", "Havalimanı teslimatı"),
+      initial: 0,
+      variants: [0,15,25].map(fee => ({
+        label: fee ? `£${fee}` : t("Free", "Ücretsiz"),
+        quote: fee
+          ? t(`Ercan Airport delivery: £${fee}.`, `Ercan Havalimanı teslimatı: £${fee}.`)
+          : t("Free delivery to Ercan Airport.", "Ercan Havalimanı’na ücretsiz teslimat."),
+        answer: fee
+          ? t(`Yes, we deliver to Ercan Airport for £${fee}.`, `Evet, Ercan Havalimanı’na £${fee} karşılığında teslim ediyoruz.`)
+          : t("Yes, we deliver to Ercan Airport for free.", "Evet, Ercan Havalimanı’na ücretsiz teslim ediyoruz.")
+      })),
+      context: t("Send us your flight number and we’ll meet you at arrivals.", "Uçuş numaranızı gönderin, sizi gelen yolcu çıkışında karşılayalım.")
+    },
+    checkin: {
+      label: t("Check-in", "Giriş"),
+      title: t("Arrival guide", "Varış rehberi"),
+      question: t("What time can I check in?", "Saat kaçta giriş yapabilirim?"),
+      setting: t("Check-in time", "Giriş saati"),
+      initial: 1,
+      variants: [1,3,5].map(hour => ({
+        label: t(`${hour} pm`, `${hour + 12}:00`),
+        quote: t(`Check-in starts at ${hour} pm.`, `Giriş saati: ${hour + 12}:00 itibarıyla.`),
+        answer: t(`You can check in from ${hour} pm on your arrival day.`, `Varış gününüzde saat ${hour + 12}:00 itibarıyla giriş yapabilirsiniz.`)
+      })),
+      context: t("If you arrive early, the front desk can store your bags.", "Erken gelirseniz resepsiyon bavullarınızı saklayabilir.")
+    },
+    breakfast: {
+      label: t("Breakfast", "Kahvaltı"),
+      title: t("Dining hours", "Yemek saatleri"),
+      question: t("When is breakfast served?", "Kahvaltı saat kaçta?"),
+      setting: t("Breakfast hours", "Kahvaltı saatleri"),
+      initial: 1,
+      variants: [6,7,8].map(hour => ({
+        label: t(`${hour}–${hour + 3} am`, `0${hour}–${String(hour + 3).padStart(2, "0")}`),
+        quote: t(`Breakfast runs from ${hour} to ${hour + 3} am.`, `Kahvaltı 0${hour}:00 ile ${String(hour + 3).padStart(2, "0")}:00 arasındadır.`),
+        answer: t(`Breakfast is served daily from ${hour} to ${hour + 3} am.`, `Kahvaltı her gün 0${hour}:00 ile ${String(hour + 3).padStart(2, "0")}:00 arasında servis edilir.`)
+      })),
+      context: t("The buffet is open daily in the ground-floor dining room.", "Açık büfe her gün zemin kattaki restoranda kurulur.")
+    },
+    parking: {
+      label: t("Parking", "Otopark"),
+      title: t("Parking policy", "Otopark kuralları"),
+      question: t("Is parking free for guests?", "Misafirler için otopark ücretsiz mi?"),
+      setting: t("Parking rate", "Otopark ücreti"),
+      initial: 0,
+      variants: [0,10,20].map(fee => ({
+        label: fee ? t(`£${fee}/day`, `£${fee}/gün`) : t("Free", "Ücretsiz"),
+        quote: fee ? t(`Guest parking costs £${fee} a day.`, `Misafir otoparkı günlük £${fee}.`) : t("Guest parking is free.", "Misafir otoparkı ücretsizdir."),
+        answer: fee
+          ? t(`No, parking costs £${fee} a day for guests.`, `Hayır, misafirler için otopark günlük £${fee}.`)
+          : t("Yes, you can park for free during your stay.", "Evet, konaklamanız boyunca ücretsiz park edebilirsiniz.")
+      })),
+      context: t("Register your license plate at reception when you check in.", "Giriş yaparken plakanızı resepsiyona kaydettirin.")
+    },
+    viewing: {
+      label: t("Viewings", "Daire gezme"),
+      title: t("Viewing schedule", "Gezme programı"),
+      question: t("Can I view the apartment on Sunday?", "Daireyi pazar günü görebilir miyim?"),
+      setting: t("Viewing days", "Gezme günleri"),
+      initial: 1,
+      variants: [
+        {label: t("Mon–Fri", "Pzt–Cum"), quote: t("Viewings: Mon–Fri, 10 am–6 pm.", "Gezme: Pzt–Cum, 10:00–18:00."),
+         answer: t("Sorry, we only do viewings Monday to Friday, 10 am to 6 pm. Shall I book you in for Monday?",
+                   "Üzgünüz, daire gezmeleri yalnızca pazartesi–cuma 10:00–18:00 arasında. Sizi pazartesiye ayarlayayım mı?")},
+        {label: t("Mon–Sat", "Pzt–Cmt"), quote: t("Viewings: Mon–Sat, 10 am–6 pm.", "Gezme: Pzt–Cmt, 10:00–18:00."),
+         answer: t("We don’t do viewings on Sunday, but Saturday is open from 10 am to 6 pm. Shall I book a time?",
+                   "Pazar günü gezme yapmıyoruz ama cumartesi 10:00–18:00 arası müsaitiz. Size bir saat ayarlayayım mı?")},
+        {label: t("Every day", "Her gün"), quote: t("Viewings: daily, 10 am–6 pm.", "Gezme: her gün, 10:00–18:00."),
+         answer: t("Yes, Sunday viewings are available from 10 am to 6 pm. What time suits you?",
+                   "Evet, pazar günü 10:00–18:00 arası daireyi görebilirsiniz. Hangi saat size uyar?")}
+      ],
+      context: t("Send us your name and preferred time on WhatsApp and an agent will confirm.", "Adınızı ve size uygun saati WhatsApp’tan gönderin, danışmanımız onaylasın.")
+    },
+    rent: {
+      label: t("Rent", "Kira"),
+      title: t("Listing: 2+1 apartment", "İlan: 2+1 daire"),
+      question: t("How much is the rent for the 2+1 near the university?", "Üniversiteye yakın 2+1 dairenin kirası ne kadar?"),
+      setting: t("Monthly rent", "Aylık kira"),
+      initial: 1,
+      variants: [400,500,600].map(rent => ({
+        label: `£${rent}`,
+        quote: t(`Monthly rent: £${rent}, furnished.`, `Aylık kira: £${rent}, eşyalı.`),
+        answer: t(`The 2+1 near the university is £${rent} a month, fully furnished.`, `Üniversiteye yakın 2+1 daire tam eşyalı, aylık £${rent}.`)
+      })),
+      context: t("Electricity and water are paid by the tenant. Internet is included.", "Elektrik ve su kiracıya aittir. İnternet dahildir.")
+    },
+    deposit: {
+      label: t("Deposit", "Depozito"),
+      title: t("Rental terms", "Kira şartları"),
+      question: t("How much deposit do I need to pay?", "Ne kadar depozito ödemem gerekiyor?"),
+      setting: t("Deposit", "Depozito"),
+      initial: 0,
+      variants: [1,2,3].map(months => ({
+        label: months === 1 ? t("1 month", "1 ay") : t(`${months} months`, `${months} ay`),
+        quote: t(`Deposit: ${months === 1 ? "one month’s" : months + " months’"} rent.`, `Depozito: ${months} aylık kira.`),
+        answer: t(`The deposit is ${months === 1 ? "one month’s" : months + " months’"} rent, returned when you move out.`,
+                  `Depozito ${months} aylık kira tutarındadır ve taşınırken iade edilir.`)
+      })),
+      context: t("The deposit is refunded at the end of the contract after the property check.", "Depozito, sözleşme sonunda yapılan daire kontrolünden sonra iade edilir.")
+    }
+  };
+}
+let samples = makeSamples();
 
 const find = selector => document.querySelector(selector);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -147,7 +169,7 @@ function selectedIndex(id) {
   return sampleSettings.get(id) ?? samples[id].initial;
 }
 const papers = new Map();
-let mode = "store";
+let mode = "rental";
 let current;
 let animations = [];
 let previousScene;
@@ -263,8 +285,8 @@ function setEditing(open) {
   editor.hidden = !open;
   choices.hidden = open;
   editButton.setAttribute("aria-expanded", String(open));
-  editButton.setAttribute("aria-label", open ? "Done editing sample" : "Edit sample");
-  editButton.querySelector("span").textContent = open ? "Done" : "Edit";
+  editButton.setAttribute("aria-label", open ? t("Done editing sample", "Düzenlemeyi bitir") : t("Edit sample", "Örneği düzenle"));
+  editButton.querySelector("span").textContent = open ? t("Done", "Bitti") : t("Edit", "Düzenle");
   editButton.querySelector("use").setAttribute("href", open ? "#check" : "#pen");
   if (!open) return;
   stopMotion();
@@ -451,12 +473,15 @@ function estimate() {
   if (empty) setupTotal.textContent = "—";
   else {
     const from = document.createElement("small");
-    from.textContent = "From ";
+    from.textContent = t("From ", "Başlangıç ");
     setupTotal.append(from, gbp.format(setup));
   }
   find("#monthly-total").textContent = monthly ? gbp.format(monthly) : "—";
-  const recurring = monthly ? ` plus ${gbp.format(monthly)} per month` : "";
-  estimateText = `Hi Arvioflo, could you send me a quote for the following?\n\n${names.map(name => "• " + name).join("\n")}\n\nI saw a starting estimate of ${gbp.format(setup)}${recurring}. What details do you need from me?`;
+  const list = names.map(name => "• " + name).join("\n");
+  estimateText = t(
+    `Hi Arvioflo, could you send me a quote for the following?\n\n${list}\n\nI saw a starting estimate of ${gbp.format(setup)}${monthly ? ` plus ${gbp.format(monthly)} per month` : ""}. What details do you need from me?`,
+    `Merhaba Arvioflo, aşağıdakiler için teklif alabilir miyim?\n\n${list}\n\nBaşlangıç tahmini olarak ${gbp.format(setup)}${monthly ? ` + aylık ${gbp.format(monthly)}` : ""} gördüm. Benden hangi bilgilere ihtiyacınız var?`
+  );
 }
 
 rates.addEventListener("change", estimate);
@@ -473,7 +498,7 @@ function updateDraftLinks() {
   copy.disabled = !text;
   for (const [selector, base] of [
     ["#quote-whatsapp", whatsapp + "?text="],
-    ["#quote-email", email + "?subject=Project%20quote%20request&body="]
+    ["#quote-email", email + "?subject=" + encodeURIComponent(t("Project quote request", "Proje teklif isteği")) + "&body="]
   ]) {
     const link = find(selector);
     if (text) link.href = base + encodeURIComponent(text);
@@ -502,10 +527,23 @@ draft.addEventListener("input", updateDraftLinks);
 copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(draft.value.trim());
-    copyStatus.textContent = "Message copied.";
+    copyStatus.textContent = t("Message copied.", "Mesaj kopyalandı.");
   } catch {
     draft.focus();
     draft.select();
-    copyStatus.textContent = "Message selected. Use your device’s Copy command.";
+    copyStatus.textContent = t("Message selected. Use your device’s Copy command.", "Mesaj seçildi. Cihazınızın Kopyala komutunu kullanın.");
   }
 });
+
+// Redraw everything the scripts write when the visitor switches language.
+document.addEventListener("arvio:langchange", () => {
+  const previous = current;
+  samples = makeSamples();
+  setEditing(false);
+  stopMotion();
+  buildDemo();
+  if (previous !== current && modes[mode].includes(previous)) choose(previous);
+  estimate();
+  if (dialog.open) updateDraftLinks();
+});
+setEditing(false);
