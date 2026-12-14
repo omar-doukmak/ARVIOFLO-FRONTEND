@@ -334,3 +334,78 @@ footer .brand {width:110px}
 @media (prefers-reduced-motion:reduce) {
   * {animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* WhatsApp-style demo, customer languages, our work, FAQ and floating WhatsApp button */
+
+/* WhatsApp-style chat header */
+.chat-head {justify-content:flex-start;gap:1.5cqw}
+.chat-head span {all:unset}
+.chat-head .wa-avatar {display:grid;place-items:center;flex:none;width:5.3cqw;height:5.3cqw;border-radius:50%;background:linear-gradient(140deg,#7dd3fc,#0b9be0);color:#05202e;font-weight:700;font-size:2.3cqw}
+.chat-head .wa-id {display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.chat-head .wa-name {font-size:2.35cqw;letter-spacing:-.03em;font-weight:600;white-space:nowrap}
+.chat-head .wa-id small {font-size:max(11px,1.45cqw);color:#8fd8a7}
+.chat-head .wa-badge {margin-left:auto;display:flex;align-items:center;gap:.4em;font-size:max(12px,1.5cqw);border-radius:1.1cqw;background:#ffffff12;box-shadow:inset 0 1px 1px #ffffff0a;padding:.36em .8em;color:#e4e4e9;font-weight:500;white-space:nowrap}
+.wa-logo {width:1.15em;height:1.15em;color:#25d366}
+
+/* WhatsApp-style conversation */
+.conversation {margin-inline:-3.07cqw;padding-inline:3.07cqw;background:
+  radial-gradient(circle at 20% 30%,#ffffff05 0 2px,transparent 3px) 0 0/34px 34px,
+  radial-gradient(circle at 70% 80%,#ffffff04 0 2px,transparent 3px) 0 0/46px 46px,
+  #0b141a}
+.question {background:#005c4b;box-shadow:none;color:#e9edef;border-top-right-radius:.4cqw;gap:.7em}
+.question::after {content:"✓✓";align-self:flex-end;font-size:.62em;letter-spacing:-.18em;color:#53bdeb;padding-right:.2em;margin-bottom:-.2em}
+.answer {background:#202c33;border:1px solid #38bdf855;border-top-left-radius:.4cqw;color:#e9edef}
+.question[dir=rtl],.response[dir=rtl] {font-family:"DM Sans","Segoe UI",Tahoma,Arial,sans-serif}
+
+/* Customer language picker under the chat */
+.cust-lang {position:absolute;right:0;top:90.5%;width:51.5%;display:flex;align-items:center;justify-content:center;gap:.45em;font-size:max(12px,1.5cqw);color:var(--muted);z-index:4}
+.cust-lang span {margin-right:.35em}
+.cust-lang button {min-width:44px;min-height:34px;padding:0 .7em;border-radius:999px;border:1px solid #ffffff26;background:var(--panel);color:#d4d4dc;font-weight:600;letter-spacing:.03em}
+.cust-lang button[aria-pressed=true] {background:#122833;border-color:#38bdf899;color:#70d1ff}
+@media (hover:hover) {.cust-lang button:hover {border-color:var(--blue)}}
+
+/* Our work */
+.work-list {display:grid;gap:1.2em}
+.work-card {background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:clamp(20px,2.2vw,34px)}
+.work-card p {max-width:none}
+.block .work-tag {margin:0 0 .7em;font-size:.82em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#70d1ff}
+.work-card .text-link {display:inline-block;margin-top:.9em;padding-block:6px}
+.work-next {background:transparent;border-style:dashed;border-color:#38bdf866}
+
+/* FAQ */
+.faq-list details {border-top:1px solid var(--rule)}
+.faq-list details:last-child {border-bottom:1px solid var(--rule)}
+.faq-list summary {list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1em;padding:1.05em 0;font-weight:600;font-size:1.08em;letter-spacing:-.02em}
+.faq-list summary::-webkit-details-marker {display:none}
+.faq-list summary::after {content:"+";flex:none;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;border:1px solid var(--rule);color:var(--blue);font-weight:400;transition:transform .2s}
+.faq-list details[open] summary::after {transform:rotate(45deg)}
+.block .faq-list p {margin:0 0 1.2em;max-width:60ch}
+@media (hover:hover) {.faq-list summary:hover {color:#a7e6ff}}
+
+/* Floating WhatsApp button */
+.wa-float {position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:50;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25d366;color:white;box-shadow:0 6px 22px #0009,0 0 0 4px #25d36626;transition:transform .15s}
+.wa-float svg {width:32px;height:32px}
+.wa-float:hover {transform:scale(1.06)}
+body:has(#quote[open]) .wa-float {display:none}
+footer {padding-bottom:96px}
+
+@media (max-width:1150px) and (min-width:961px) {
+  .cust-lang {top:93.5%}
+}
+@media (max-width:960px) {
+  #demo {margin-bottom:10px}
+}
+@media (max-width:740px) {
+  nav {gap:7vw}
+  .chat-head .wa-avatar {width:38px;height:38px;font-size:16px}
+  .chat-head .wa-name {font-size:16px}
+  .chat-head .wa-id small {font-size:12px}
+  .chat-head {gap:10px}
+  .conversation {margin-inline:-5cqw;padding-inline:5cqw}
+  .question,.answer {border-radius:14px}
+  .question {border-top-right-radius:4px}
+  .answer {border-top-left-radius:4px}
+  .cust-lang {position:relative;top:auto;right:auto;width:100%;margin-top:18px;flex-wrap:wrap;font-size:13px}
+  .cust-lang span {width:100%;text-align:center;margin:0 0 4px}
+  .wa-float {width:56px;height:56px}
+}

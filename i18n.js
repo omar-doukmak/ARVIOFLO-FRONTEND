@@ -79,7 +79,24 @@
     "quote.close": "Teklif isteğini kapat",
     "quote.message": "Mesajınız",
     "quote.note": "İsteğinizi burada düzenleyin, ardından WhatsApp’tan veya e-posta uygulamanızdan gönderin.",
-    "quote.copy": "Kopyala"
+    "quote.copy": "Kopyala",
+
+    "nav.faq": "SSS",
+    "demo.online": "çevrimiçi",
+    "demo.customerLang": "Müşterinin dili",
+    "wa.float": "WhatsApp’tan bize yazın",
+
+    "work.title": "Çalışmalarımız",
+    "work.text": "Şimdiye kadar geliştirdiğimiz asistanlardan birkaçı.",
+    "work.oubari.tag": "Web sitesi asistanı · Endüstriyel makine",
+    "work.oubari.text": "Endüstriyel makine şirketi için bir sohbet asistanı. Makineler, teknik özellikler ve stok durumu hakkındaki soruları şirketin kendi ürün kataloğundan cevaplar.",
+    "work.next.tag": "WhatsApp asistanı · Sizin işletmeniz",
+    "work.next.title": "Sıradaki siz olabilirsiniz",
+    "work.next.text": "Gazimağusa’daki ilk işletmelerimizle çalışmaya başlıyoruz. Müşterilerinizin en çok ne sorduğunu anlatın, size kendi bilgilerinizle hazırlanmış bir demo gösterelim.",
+    "work.next.cta": "Ücretsiz demo isteyin",
+
+    "faq.title": "İşletmelerin bize sorduğu sorular",
+    "faq.text": "Sorunuzu bulamadınız mı? WhatsApp’tan yazın, cevaplayalım."
   };
 
   const root = document.documentElement;
