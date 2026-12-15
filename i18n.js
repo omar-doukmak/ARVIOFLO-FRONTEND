@@ -81,7 +81,6 @@
     "quote.note": "İsteğinizi burada düzenleyin, ardından WhatsApp’tan veya e-posta uygulamanızdan gönderin.",
     "quote.copy": "Kopyala",
 
-    "nav.faq": "SSS",
     "demo.online": "çevrimiçi",
     "demo.customerLang": "Müşterinin dili",
     "wa.float": "WhatsApp’tan bize yazın",
@@ -93,10 +92,7 @@
     "work.next.tag": "WhatsApp asistanı · Sizin işletmeniz",
     "work.next.title": "Sıradaki siz olabilirsiniz",
     "work.next.text": "Gazimağusa’daki ilk işletmelerimizle çalışmaya başlıyoruz. Müşterilerinizin en çok ne sorduğunu anlatın, size kendi bilgilerinizle hazırlanmış bir demo gösterelim.",
-    "work.next.cta": "Ücretsiz demo isteyin",
-
-    "faq.title": "İşletmelerin bize sorduğu sorular",
-    "faq.text": "Sorunuzu bulamadınız mı? WhatsApp’tan yazın, cevaplayalım."
+    "work.next.cta": "Ücretsiz demo isteyin"
   };
 
   const root = document.documentElement;
