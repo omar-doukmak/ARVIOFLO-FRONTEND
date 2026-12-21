@@ -24,52 +24,57 @@ const customerLanguages = [
   {code: "ar", label: "AR", name: "العربية"}
 ];
 
-// Builds every sample in one language. Labels and documents only exist in English
-// and Turkish; questions and answers also exist in Russian and Arabic.
+// Keeps the pound sign to the left of the number inside right-to-left Arabic text.
+function isolatePrices(text, lang) {
+  return lang === "ar" ? text.replace(/£[\d,]+/g, "\u2066$&\u2069") : text;
+}
+
+// Builds every sample in one language. Labels and documents exist in the page
+// languages (English, Turkish, Arabic); questions and answers also exist in Russian.
 function makeSamples(lang) {
-  const L = texts => texts[lang] ?? texts.en;
+  const L = texts => isolatePrices(texts[lang] ?? texts.en, lang);
   const pad = hour => String(hour).padStart(2, "0");
   const ruMonths = n => n === 1 ? "1 месяц" : `${n} месяца`;
   const arMonths = n => ({1: "إيجار شهر واحد", 2: "إيجار شهرين", 3: "إيجار ثلاثة أشهر"})[n];
   return {
     dailyrate: {
-      label: L({en: "Daily rate", tr: "Günlük fiyat"}),
-      title: L({en: "Price list", tr: "Fiyat listesi"}),
+      label: L({en: "Daily rate", tr: "Günlük fiyat", ar: "السعر اليومي"}),
+      title: L({en: "Price list", tr: "Fiyat listesi", ar: "قائمة الأسعار"}),
       question: L({en: "How much is a small automatic car per day?", tr: "Küçük otomatik bir araç günlük ne kadar?",
         ru: "Сколько в день стоит небольшая машина с автоматом?", ar: "كم سعر السيارة الصغيرة الأوتوماتيك في اليوم؟"}),
-      setting: L({en: "Daily rate", tr: "Günlük fiyat"}),
+      setting: L({en: "Daily rate", tr: "Günlük fiyat", ar: "السعر اليومي"}),
       initial: 1,
       variants: [20,25,30].map(price => ({
         label: `£${price}`,
-        quote: L({en: `Small automatic: £${price} per day.`, tr: `Küçük otomatik: günlük £${price}.`}),
+        quote: L({en: `Small automatic: £${price} per day.`, tr: `Küçük otomatik: günlük £${price}.`, ar: `صغيرة أوتوماتيك: £${price} في اليوم.`}),
         answer: L({en: `A small automatic car is £${price} a day, with insurance included.`,
           tr: `Küçük otomatik bir araç sigorta dahil günlük £${price}.`,
           ru: `Небольшая машина с автоматом стоит £${price} в день, страховка включена.`,
           ar: `السيارة الصغيرة الأوتوماتيك بسعر £${price} في اليوم، شاملة التأمين.`})
       })),
-      context: L({en: "Rentals of 7 days or more get a 10% discount.", tr: "7 gün ve üzeri kiralamalarda %10 indirim uygulanır."})
+      context: L({en: "Rentals of 7 days or more get a 10% discount.", tr: "7 gün ve üzeri kiralamalarda %10 indirim uygulanır.", ar: "خصم 10% عند الاستئجار لمدة 7 أيام أو أكثر."})
     },
     age: {
-      label: L({en: "Driver age", tr: "Sürücü yaşı"}),
-      title: L({en: "Rental requirements", tr: "Kiralama şartları"}),
+      label: L({en: "Driver age", tr: "Sürücü yaşı", ar: "عمر السائق"}),
+      title: L({en: "Rental requirements", tr: "Kiralama şartları", ar: "شروط الاستئجار"}),
       question: L({en: "Can I rent a car if I’m 21?", tr: "21 yaşındayım, araç kiralayabilir miyim?",
         ru: "Можно арендовать машину, если мне 21 год?", ar: "هل يمكنني استئجار سيارة إذا كان عمري 21 سنة؟"}),
       setting: L({en: "Minimum age", tr: "En düşük yaş"}),
       initial: 0,
       variants: [21,23,25].map(age => ({
         label: `${age}+`,
-        quote: L({en: `Drivers must be at least ${age} years old.`, tr: `Sürücü en az ${age} yaşında olmalıdır.`}),
+        quote: L({en: `Drivers must be at least ${age} years old.`, tr: `Sürücü en az ${age} yaşında olmalıdır.`, ar: `يجب ألا يقل عمر السائق عن ${age} سنة.`}),
         answer: age <= 21
           ? L({en: "Yes, you can rent a car from age 21.", tr: "Evet, 21 yaşından itibaren araç kiralayabilirsiniz.",
               ru: "Да, арендовать машину можно с 21 года.", ar: "نعم، يمكنك استئجار سيارة ابتداءً من عمر 21 سنة."})
           : L({en: `Sorry, drivers must be at least ${age} years old.`, tr: `Üzgünüz, sürücünün en az ${age} yaşında olması gerekiyor.`,
               ru: `К сожалению, водителю должно быть не меньше ${age} лет.`, ar: `عذرًا، يجب ألا يقل عمر السائق عن ${age} سنة.`})
       })),
-      context: L({en: "You need a driving licence held for at least 2 years.", tr: "En az 2 yıllık ehliyet gereklidir."})
+      context: L({en: "You need a driving licence held for at least 2 years.", tr: "En az 2 yıllık ehliyet gereklidir.", ar: "يجب أن يكون قد مضى على رخصة القيادة سنتان على الأقل."})
     },
     airport: {
-      label: L({en: "Airport", tr: "Havalimanı"}),
-      title: L({en: "Delivery options", tr: "Teslimat seçenekleri"}),
+      label: L({en: "Airport", tr: "Havalimanı", ar: "المطار"}),
+      title: L({en: "Delivery options", tr: "Teslimat seçenekleri", ar: "خيارات التوصيل"}),
       question: L({en: "Can you bring the car to Ercan Airport?", tr: "Aracı Ercan Havalimanı’na getirebilir misiniz?",
         ru: "Можете пригнать машину в аэропорт Эрджан?", ar: "هل يمكنكم توصيل السيارة إلى مطار أرجان؟"}),
       setting: L({en: "Airport delivery", tr: "Havalimanı teslimatı"}),
@@ -77,53 +82,53 @@ function makeSamples(lang) {
       variants: [0,15,25].map(fee => ({
         label: fee ? `£${fee}` : L({en: "Free", tr: "Ücretsiz"}),
         quote: fee
-          ? L({en: `Ercan Airport delivery: £${fee}.`, tr: `Ercan Havalimanı teslimatı: £${fee}.`})
-          : L({en: "Free delivery to Ercan Airport.", tr: "Ercan Havalimanı’na ücretsiz teslimat."}),
+          ? L({en: `Ercan Airport delivery: £${fee}.`, tr: `Ercan Havalimanı teslimatı: £${fee}.`, ar: `التوصيل إلى مطار أرجان: £${fee}.`})
+          : L({en: "Free delivery to Ercan Airport.", tr: "Ercan Havalimanı’na ücretsiz teslimat.", ar: "توصيل مجاني إلى مطار أرجان."}),
         answer: fee
           ? L({en: `Yes, we deliver to Ercan Airport for £${fee}.`, tr: `Evet, Ercan Havalimanı’na £${fee} karşılığında teslim ediyoruz.`,
               ru: `Да, доставка в аэропорт Эрджан стоит £${fee}.`, ar: `نعم، نوصل السيارة إلى مطار أرجان مقابل £${fee}.`})
           : L({en: "Yes, we deliver to Ercan Airport for free.", tr: "Evet, Ercan Havalimanı’na ücretsiz teslim ediyoruz.",
               ru: "Да, доставка в аэропорт Эрджан бесплатная.", ar: "نعم، التوصيل إلى مطار أرجان مجاني."})
       })),
-      context: L({en: "Send us your flight number and we’ll meet you at arrivals.", tr: "Uçuş numaranızı gönderin, sizi gelen yolcu çıkışında karşılayalım."})
+      context: L({en: "Send us your flight number and we’ll meet you at arrivals.", tr: "Uçuş numaranızı gönderin, sizi gelen yolcu çıkışında karşılayalım.", ar: "أرسل لنا رقم رحلتك وسنستقبلك في صالة الوصول."})
     },
     checkin: {
-      label: L({en: "Check-in", tr: "Giriş"}),
-      title: L({en: "Arrival guide", tr: "Varış rehberi"}),
+      label: L({en: "Check-in", tr: "Giriş", ar: "تسجيل الدخول"}),
+      title: L({en: "Arrival guide", tr: "Varış rehberi", ar: "دليل الوصول"}),
       question: L({en: "What time can I check in?", tr: "Saat kaçta giriş yapabilirim?",
         ru: "Во сколько можно заселиться?", ar: "متى يمكنني تسجيل الدخول؟"}),
       setting: L({en: "Check-in time", tr: "Giriş saati"}),
       initial: 1,
       variants: [1,3,5].map(hour => ({
         label: L({en: `${hour} pm`, tr: `${hour + 12}:00`}),
-        quote: L({en: `Check-in starts at ${hour} pm.`, tr: `Giriş saati: ${hour + 12}:00 itibarıyla.`}),
+        quote: L({en: `Check-in starts at ${hour} pm.`, tr: `Giriş saati: ${hour + 12}:00 itibarıyla.`, ar: `يبدأ تسجيل الدخول الساعة ${hour + 12}:00.`}),
         answer: L({en: `You can check in from ${hour} pm on your arrival day.`,
           tr: `Varış gününüzde saat ${hour + 12}:00 itibarıyla giriş yapabilirsiniz.`,
           ru: `В день приезда заселение начинается с ${hour + 12}:00.`,
           ar: `يمكنك تسجيل الدخول يوم وصولك ابتداءً من الساعة ${hour + 12}:00.`})
       })),
-      context: L({en: "If you arrive early, the front desk can store your bags.", tr: "Erken gelirseniz resepsiyon bavullarınızı saklayabilir."})
+      context: L({en: "If you arrive early, the front desk can store your bags.", tr: "Erken gelirseniz resepsiyon bavullarınızı saklayabilir.", ar: "إذا وصلت مبكرًا، يمكن للاستقبال الاحتفاظ بحقائبك."})
     },
     breakfast: {
-      label: L({en: "Breakfast", tr: "Kahvaltı"}),
-      title: L({en: "Dining hours", tr: "Yemek saatleri"}),
+      label: L({en: "Breakfast", tr: "Kahvaltı", ar: "الإفطار"}),
+      title: L({en: "Dining hours", tr: "Yemek saatleri", ar: "مواعيد الوجبات"}),
       question: L({en: "When is breakfast served?", tr: "Kahvaltı saat kaçta?",
         ru: "Во сколько завтрак?", ar: "متى يُقدَّم الإفطار؟"}),
       setting: L({en: "Breakfast hours", tr: "Kahvaltı saatleri"}),
       initial: 1,
       variants: [6,7,8].map(hour => ({
         label: L({en: `${hour}–${hour + 3} am`, tr: `${pad(hour)}–${pad(hour + 3)}`}),
-        quote: L({en: `Breakfast runs from ${hour} to ${hour + 3} am.`, tr: `Kahvaltı ${pad(hour)}:00 ile ${pad(hour + 3)}:00 arasındadır.`}),
+        quote: L({en: `Breakfast runs from ${hour} to ${hour + 3} am.`, tr: `Kahvaltı ${pad(hour)}:00 ile ${pad(hour + 3)}:00 arasındadır.`, ar: `الإفطار من ${pad(hour)}:00 حتى ${pad(hour + 3)}:00.`}),
         answer: L({en: `Breakfast is served daily from ${hour} to ${hour + 3} am.`,
           tr: `Kahvaltı her gün ${pad(hour)}:00 ile ${pad(hour + 3)}:00 arasında servis edilir.`,
           ru: `Завтрак подают каждый день с ${pad(hour)}:00 до ${pad(hour + 3)}:00.`,
           ar: `يُقدَّم الإفطار يوميًا من الساعة ${pad(hour)}:00 حتى ${pad(hour + 3)}:00.`})
       })),
-      context: L({en: "The buffet is open daily in the ground-floor dining room.", tr: "Açık büfe her gün zemin kattaki restoranda kurulur."})
+      context: L({en: "The buffet is open daily in the ground-floor dining room.", tr: "Açık büfe her gün zemin kattaki restoranda kurulur.", ar: "البوفيه مفتوح يوميًا في مطعم الطابق الأرضي."})
     },
     parking: {
-      label: L({en: "Parking", tr: "Otopark"}),
-      title: L({en: "Parking policy", tr: "Otopark kuralları"}),
+      label: L({en: "Parking", tr: "Otopark", ar: "الموقف"}),
+      title: L({en: "Parking policy", tr: "Otopark kuralları", ar: "سياسة المواقف"}),
       question: L({en: "Is parking free for guests?", tr: "Misafirler için otopark ücretsiz mi?",
         ru: "Парковка для гостей бесплатная?", ar: "هل موقف السيارات مجاني للنزلاء؟"}),
       setting: L({en: "Parking rate", tr: "Otopark ücreti"}),
@@ -131,75 +136,75 @@ function makeSamples(lang) {
       variants: [0,10,20].map(fee => ({
         label: fee ? L({en: `£${fee}/day`, tr: `£${fee}/gün`}) : L({en: "Free", tr: "Ücretsiz"}),
         quote: fee
-          ? L({en: `Guest parking costs £${fee} a day.`, tr: `Misafir otoparkı günlük £${fee}.`})
-          : L({en: "Guest parking is free.", tr: "Misafir otoparkı ücretsizdir."}),
+          ? L({en: `Guest parking costs £${fee} a day.`, tr: `Misafir otoparkı günlük £${fee}.`, ar: `موقف النزلاء: £${fee} في اليوم.`})
+          : L({en: "Guest parking is free.", tr: "Misafir otoparkı ücretsizdir.", ar: "موقف السيارات مجاني للنزلاء."}),
         answer: fee
           ? L({en: `No, parking costs £${fee} a day for guests.`, tr: `Hayır, misafirler için otopark günlük £${fee}.`,
               ru: `Нет, парковка для гостей стоит £${fee} в день.`, ar: `لا، موقف السيارات للنزلاء بسعر £${fee} في اليوم.`})
           : L({en: "Yes, you can park for free during your stay.", tr: "Evet, konaklamanız boyunca ücretsiz park edebilirsiniz.",
               ru: "Да, парковка бесплатная на всё время проживания.", ar: "نعم، يمكنك ركن سيارتك مجانًا طوال إقامتك."})
       })),
-      context: L({en: "Register your license plate at reception when you check in.", tr: "Giriş yaparken plakanızı resepsiyona kaydettirin."})
+      context: L({en: "Register your license plate at reception when you check in.", tr: "Giriş yaparken plakanızı resepsiyona kaydettirin.", ar: "سجّل رقم لوحة سيارتك لدى الاستقبال عند تسجيل الدخول."})
     },
     viewing: {
-      label: L({en: "Viewings", tr: "Daire gezme"}),
-      title: L({en: "Viewing schedule", tr: "Gezme programı"}),
+      label: L({en: "Viewings", tr: "Daire gezme", ar: "المعاينة"}),
+      title: L({en: "Viewing schedule", tr: "Gezme programı", ar: "مواعيد المعاينة"}),
       question: L({en: "Can I view the apartment on Sunday?", tr: "Daireyi pazar günü görebilir miyim?",
         ru: "Можно посмотреть квартиру в воскресенье?", ar: "هل يمكنني معاينة الشقة يوم الأحد؟"}),
       setting: L({en: "Viewing days", tr: "Gezme günleri"}),
       initial: 1,
       variants: [
-        {label: L({en: "Mon–Fri", tr: "Pzt–Cum"}), quote: L({en: "Viewings: Mon–Fri, 10 am–6 pm.", tr: "Gezme: Pzt–Cum, 10:00–18:00."}),
+        {label: L({en: "Mon–Fri", tr: "Pzt–Cum"}), quote: L({en: "Viewings: Mon–Fri, 10 am–6 pm.", tr: "Gezme: Pzt–Cum, 10:00–18:00.", ar: "الاثنين إلى الجمعة، من 10:00 حتى 18:00."}),
          answer: L({en: "Sorry, we only do viewings Monday to Friday, 10 am to 6 pm. Shall I book you in for Monday?",
            tr: "Üzgünüz, daire gezmeleri yalnızca pazartesi–cuma 10:00–18:00 arasında. Sizi pazartesiye ayarlayayım mı?",
            ru: "К сожалению, показы только с понедельника по пятницу, с 10:00 до 18:00. Записать вас на понедельник?",
            ar: "عذرًا، المعاينات من الاثنين إلى الجمعة فقط، من 10:00 حتى 18:00. هل أحجز لك موعدًا يوم الاثنين؟"})},
-        {label: L({en: "Mon–Sat", tr: "Pzt–Cmt"}), quote: L({en: "Viewings: Mon–Sat, 10 am–6 pm.", tr: "Gezme: Pzt–Cmt, 10:00–18:00."}),
+        {label: L({en: "Mon–Sat", tr: "Pzt–Cmt"}), quote: L({en: "Viewings: Mon–Sat, 10 am–6 pm.", tr: "Gezme: Pzt–Cmt, 10:00–18:00.", ar: "الاثنين إلى السبت، من 10:00 حتى 18:00."}),
          answer: L({en: "We don’t do viewings on Sunday, but Saturday is open from 10 am to 6 pm. Shall I book a time?",
            tr: "Pazar günü gezme yapmıyoruz ama cumartesi 10:00–18:00 arası müsaitiz. Size bir saat ayarlayayım mı?",
            ru: "В воскресенье показов нет, но в субботу можно с 10:00 до 18:00. Записать вас?",
            ar: "لا توجد معاينات يوم الأحد، لكن السبت متاح من 10:00 حتى 18:00. هل أحجز لك موعدًا؟"})},
-        {label: L({en: "Every day", tr: "Her gün"}), quote: L({en: "Viewings: daily, 10 am–6 pm.", tr: "Gezme: her gün, 10:00–18:00."}),
+        {label: L({en: "Every day", tr: "Her gün"}), quote: L({en: "Viewings: daily, 10 am–6 pm.", tr: "Gezme: her gün, 10:00–18:00.", ar: "يوميًا، من 10:00 حتى 18:00."}),
          answer: L({en: "Yes, Sunday viewings are available from 10 am to 6 pm. What time suits you?",
            tr: "Evet, pazar günü 10:00–18:00 arası daireyi görebilirsiniz. Hangi saat size uyar?",
            ru: "Да, в воскресенье показы с 10:00 до 18:00. Какое время вам удобно?",
            ar: "نعم، المعاينة متاحة يوم الأحد من 10:00 حتى 18:00. ما الوقت المناسب لك؟"})}
       ],
-      context: L({en: "Send us your name and preferred time on WhatsApp and an agent will confirm.", tr: "Adınızı ve size uygun saati WhatsApp’tan gönderin, danışmanımız onaylasın."})
+      context: L({en: "Send us your name and preferred time on WhatsApp and an agent will confirm.", tr: "Adınızı ve size uygun saati WhatsApp’tan gönderin, danışmanımız onaylasın.", ar: "أرسل اسمك والوقت المناسب لك عبر واتساب وسيؤكد لك أحد وكلائنا الموعد."})
     },
     rent: {
-      label: L({en: "Rent", tr: "Kira"}),
-      title: L({en: "Listing: 2+1 apartment", tr: "İlan: 2+1 daire"}),
+      label: L({en: "Rent", tr: "Kira", ar: "الإيجار"}),
+      title: L({en: "Listing: 2+1 apartment", tr: "İlan: 2+1 daire", ar: "إعلان: شقة 2+1"}),
       question: L({en: "How much is the rent for the 2+1 near the university?", tr: "Üniversiteye yakın 2+1 dairenin kirası ne kadar?",
         ru: "Сколько стоит аренда квартиры 2+1 рядом с университетом?", ar: "كم إيجار شقة 2+1 القريبة من الجامعة؟"}),
       setting: L({en: "Monthly rent", tr: "Aylık kira"}),
       initial: 1,
       variants: [400,500,600].map(rent => ({
         label: `£${rent}`,
-        quote: L({en: `Monthly rent: £${rent}, furnished.`, tr: `Aylık kira: £${rent}, eşyalı.`}),
+        quote: L({en: `Monthly rent: £${rent}, furnished.`, tr: `Aylık kira: £${rent}, eşyalı.`, ar: `الإيجار الشهري: £${rent}، مفروشة.`}),
         answer: L({en: `The 2+1 near the university is £${rent} a month, fully furnished.`,
           tr: `Üniversiteye yakın 2+1 daire tam eşyalı, aylık £${rent}.`,
           ru: `Квартира 2+1 рядом с университетом стоит £${rent} в месяц, полностью меблирована.`,
           ar: `إيجار شقة 2+1 القريبة من الجامعة £${rent} شهريًا، مفروشة بالكامل.`})
       })),
-      context: L({en: "Electricity and water are paid by the tenant. Internet is included.", tr: "Elektrik ve su kiracıya aittir. İnternet dahildir."})
+      context: L({en: "Electricity and water are paid by the tenant. Internet is included.", tr: "Elektrik ve su kiracıya aittir. İnternet dahildir.", ar: "الكهرباء والماء على المستأجر. الإنترنت مشمول."})
     },
     deposit: {
-      label: L({en: "Deposit", tr: "Depozito"}),
-      title: L({en: "Rental terms", tr: "Kira şartları"}),
+      label: L({en: "Deposit", tr: "Depozito", ar: "التأمين"}),
+      title: L({en: "Rental terms", tr: "Kira şartları", ar: "شروط الإيجار"}),
       question: L({en: "How much deposit do I need to pay?", tr: "Ne kadar depozito ödemem gerekiyor?",
         ru: "Какой нужен депозит?", ar: "كم مبلغ التأمين المطلوب؟"}),
-      setting: L({en: "Deposit", tr: "Depozito"}),
+      setting: L({en: "Deposit", tr: "Depozito", ar: "التأمين"}),
       initial: 0,
       variants: [1,2,3].map(months => ({
         label: L({en: months === 1 ? "1 month" : `${months} months`, tr: `${months} ay`}),
-        quote: L({en: `Deposit: ${months === 1 ? "one month’s" : months + " months’"} rent.`, tr: `Depozito: ${months} aylık kira.`}),
+        quote: L({en: `Deposit: ${months === 1 ? "one month’s" : months + " months’"} rent.`, tr: `Depozito: ${months} aylık kira.`, ar: `مبلغ التأمين: ${arMonths(months)}.`}),
         answer: L({en: `The deposit is ${months === 1 ? "one month’s" : months + " months’"} rent, returned when you move out.`,
           tr: `Depozito ${months} aylık kira tutarındadır ve taşınırken iade edilir.`,
           ru: `Депозит — арендная плата за ${ruMonths(months)}, его возвращают при выезде.`,
           ar: `مبلغ التأمين يعادل ${arMonths(months)}، ويُعاد عند المغادرة.`})
       })),
-      context: L({en: "The deposit is refunded at the end of the contract after the property check.", tr: "Depozito, sözleşme sonunda yapılan daire kontrolünden sonra iade edilir."})
+      context: L({en: "The deposit is refunded at the end of the contract after the property check.", tr: "Depozito, sözleşme sonunda yapılan daire kontrolünden sonra iade edilir.", ar: "يُعاد مبلغ التأمين في نهاية العقد بعد فحص الشقة."})
     }
   };
 }
@@ -494,14 +499,17 @@ function estimate() {
   if (empty) setupTotal.textContent = "—";
   else {
     const from = document.createElement("small");
-    from.textContent = t("From ", "Başlangıç ");
-    setupTotal.append(from, gbp.format(setup));
+    from.textContent = t("From ", "Başlangıç ", "ابتداءً من ");
+    const amount = document.createElement("bdi");
+    amount.textContent = gbp.format(setup);
+    setupTotal.append(from, amount);
   }
   find("#monthly-total").textContent = monthly ? gbp.format(monthly) : "—";
   const list = names.map(name => "• " + name).join("\n");
   estimateText = t(
     `Hi Arvioflo, could you send me a quote for the following?\n\n${list}\n\nI saw a starting estimate of ${gbp.format(setup)}${monthly ? ` plus ${gbp.format(monthly)} per month` : ""}. What details do you need from me?`,
-    `Merhaba Arvioflo, aşağıdakiler için teklif alabilir miyim?\n\n${list}\n\nBaşlangıç tahmini olarak ${gbp.format(setup)}${monthly ? ` + aylık ${gbp.format(monthly)}` : ""} gördüm. Benden hangi bilgilere ihtiyacınız var?`
+    `Merhaba Arvioflo, aşağıdakiler için teklif alabilir miyim?\n\n${list}\n\nBaşlangıç tahmini olarak ${gbp.format(setup)}${monthly ? ` + aylık ${gbp.format(monthly)}` : ""} gördüm. Benden hangi bilgilere ihtiyacınız var?`,
+    isolatePrices(`مرحبًا Arvioflo، هل يمكنكم إرسال عرض سعر لما يلي؟\n\n${list}\n\nرأيت تقديرًا مبدئيًا قدره ${gbp.format(setup)}${monthly ? ` بالإضافة إلى ${gbp.format(monthly)} شهريًا` : ""}. ما التفاصيل التي تحتاجونها مني؟`, "ar")
   );
 }
 
@@ -519,7 +527,7 @@ function updateDraftLinks() {
   copy.disabled = !text;
   for (const [selector, base] of [
     ["#quote-whatsapp", whatsapp + "?text="],
-    ["#quote-email", email + "?subject=" + encodeURIComponent(t("Project quote request", "Proje teklif isteği")) + "&body="]
+    ["#quote-email", email + "?subject=" + encodeURIComponent(t("Project quote request", "Proje teklif isteği", "طلب عرض سعر لمشروع")) + "&body="]
   ]) {
     const link = find(selector);
     if (text) link.href = base + encodeURIComponent(text);
@@ -548,11 +556,11 @@ draft.addEventListener("input", updateDraftLinks);
 copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(draft.value.trim());
-    copyStatus.textContent = t("Message copied.", "Mesaj kopyalandı.");
+    copyStatus.textContent = t("Message copied.", "Mesaj kopyalandı.", "تم نسخ الرسالة.");
   } catch {
     draft.focus();
     draft.select();
-    copyStatus.textContent = t("Message selected. Use your device’s Copy command.", "Mesaj seçildi. Cihazınızın Kopyala komutunu kullanın.");
+    copyStatus.textContent = t("Message selected. Use your device’s Copy command.", "Mesaj seçildi. Cihazınızın Kopyala komutunu kullanın.", "تم تحديد الرسالة. استخدم أمر النسخ في جهازك.");
   }
 });
 
@@ -588,7 +596,8 @@ find(".cust-lang").addEventListener("click", event => {
 // The floating WhatsApp button opens a chat with a greeting in the page language.
 function updateWhatsAppButton() {
   const text = t("Hi Arvioflo, I’d like to know more about your AI assistants.",
-                 "Merhaba Arvioflo, yapay zekâ asistanlarınız hakkında bilgi almak istiyorum.");
+                 "Merhaba Arvioflo, yapay zekâ asistanlarınız hakkında bilgi almak istiyorum.",
+                 "مرحبًا Arvioflo، أود معرفة المزيد عن مساعدي الذكاء الاصطناعي لديكم.");
   find(".wa-float").href = whatsapp + "?text=" + encodeURIComponent(text);
 }
 updateWhatsAppButton();
