@@ -1,7 +1,15 @@
 "use strict";
 
-// English is the text written in index.html. Turkish replaces it when the
-// visitor presses the TR button, and the choice is remembered on this device.
+// English is the text written in index.html. The header button switches between
+// English and one local language: Arabic in Arabic-speaking countries, Turkish
+// everywhere else. A choice made with the button is remembered on this device.
+
+// Countries where the site opens in Arabic.
+const ARABIC_COUNTRIES = ["SA", "YE", "SY", "LB", "JO", "PS", "IQ", "EG", "OM"];
+// Countries with an Arabic button where the site opens in English, unless the
+// visitor's browser is set to Arabic.
+const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
+
 (() => {
   const tr = {
     "meta.title": "Arvioflo — İşletmenizi tanıyan yapay zekâ asistanları",
@@ -95,6 +103,97 @@
     "work.next.cta": "Ücretsiz demo isteyin"
   };
 
+  const ar = {
+    "meta.title": "Arvioflo — مساعدو ذكاء اصطناعي مدرَّبون على معلومات عملك",
+    "meta.description": "Arvioflo استوديو في فاماغوستا، شمال قبرص، يصمم المواقع الإلكترونية ومساعدي الدردشة بالذكاء الاصطناعي ومساعدي واتساب الذين يجيبون عن أسئلة العملاء بالاعتماد على مستندات عملك.",
+
+    "nav.label": "القائمة الرئيسية",
+    "nav.services": "الخدمات",
+    "nav.process": "كيف نعمل",
+    "nav.pricing": "الأسعار",
+    "nav.contact": "تواصل معنا",
+
+    "hero.title": "مساعد ذكاء<br>اصطناعي<br><em>يعرف عملك.</em>",
+    "hero.text": "حوّل الأسئلة الشائعة وأدلة المنتجات والسياسات لديك إلى إجابات يمكن لعملائك التحقق من مصدرها.",
+    "hero.try": "جرّب إجابة نموذجية",
+    "hero.pricing": "اطّلع على الأسعار",
+
+    "demo.label": "عرض نموذجي لإجابة دعم العملاء",
+    "demo.modes": "نشاط تجاري نموذجي",
+    "mode.rental": "تأجير سيارات",
+    "mode.hotel": "فندق",
+    "mode.realestate": "عقارات",
+    "demo.docs": "مستندات نموذجية",
+    "demo.badge": "عرض نموذجي",
+    "demo.source": "المصدر",
+    "demo.closeExcerpt": "إغلاق المقتطف",
+    "demo.questions": "جرّب سؤالًا",
+    "demo.reset": "إعادة ضبط",
+    "demo.online": "متصل الآن",
+    "demo.customerLang": "لغة العميل",
+    "wa.float": "تواصل معنا عبر واتساب",
+
+    "process.title": "كيف نعمل",
+    "process.1.title": "تشاركنا موادك",
+    "process.1.text": "أرسل مواصفات منتجاتك ومعلومات شركتك والأسئلة الشائعة ومستندات الدعم. نقبل ملفات PDF وWord وجداول البيانات والنصوص العادية.",
+    "process.2.title": "نبني المساعد",
+    "process.2.text": "ننظّم مستنداتك، ونضبط طريقة رد المساعد، ونجعله متوافقًا مع هوية علامتك التجارية.",
+    "process.3.title": "نربطه بموقعك",
+    "process.3.text": "يضيف سطر برمجي بسيط نافذة الدردشة إلى موقعك ويربطها بقاعدة معلوماتك.",
+    "process.4.title": "نتولى صيانته",
+    "process.4.text": "نتولى الاستضافة والمتابعة والتحديثات. وعندما تتغير معلوماتك، نحدّث قاعدة المعلومات.",
+
+    "services.title": "ماذا نقدّم",
+    "services.text1": "Arvioflo استوديو صغير في فاماغوستا، شمال قبرص. نصمم المواقع الإلكترونية ومساعدي الدردشة بالذكاء الاصطناعي ومساعدي واتساب.",
+    "services.text2": "يجد مساعدونا الإجابات في كتالوجاتك وأدلة منتجاتك والأسئلة الشائعة لديك، ويمكنهم الرد بالعربية والإنجليزية والتركية والروسية ولغات أخرى.",
+    "svc.widget": "مساعد ذكاء اصطناعي للموقع",
+    "svc.whatsapp": "مساعد ذكاء اصطناعي لواتساب",
+    "svc.website": "موقع إلكتروني",
+    "services.widget": "أضف نافذة دردشة إلى موقعك ليطرح الزوار أسئلتهم ويتحققوا من الإجابات بالرجوع إلى الأسئلة الشائعة وأدلة المنتجات والسياسات لديك.",
+    "services.whatsapp": "يسأل عملاؤك عن المنتجات أو ساعات العمل أو السياسات عبر واتساب، ويحصلون على إجابات مأخوذة من مستندات عملك.",
+    "services.websitesTitle": "المواقع الإلكترونية",
+    "services.websites": "نصمم ونطوّر مواقع متوافقة مع الجوال تشرح ما تقدمه، وتعرض أعمالك، وتسهّل التواصل معك.",
+
+    "work.title": "أعمالنا",
+    "work.text": "بعض المساعدين الذين بنيناهم حتى الآن.",
+    "work.oubari.tag": "مساعد موقع · آلات صناعية",
+    "work.oubari.text": "مساعد دردشة لشركة آلات صناعية. يجيب عن الأسئلة المتعلقة بالآلات والمواصفات والتوفر من كتالوج منتجات الشركة نفسها.",
+    "work.next.tag": "مساعد واتساب · عملك أنت",
+    "work.next.title": "قد تكون أنت التالي",
+    "work.next.text": "نستقبل الآن أوائل عملائنا. أخبرنا بأكثر ما يسأل عنه عملاؤك، وسنعرض لك نموذجًا مبنيًا على معلوماتك.",
+    "work.next.cta": "اطلب عرضًا تجريبيًا مجانيًا",
+
+    "pricing.title": "الأسعار",
+    "pricing.note": "اختر الخدمات للحصول على تقدير بالجنيه الإسترليني (£).",
+    "pricing.services": "خدمات المشروع",
+    "pricing.widget.price": "ابتداءً من <strong>£200</strong> للإعداد + <strong>£25</strong> شهريًا",
+    "pricing.widget.text": "نافذة دردشة واحدة على موقعك الحالي مرتبطة بمستندات عملك. يشمل السعر الاستضافة واستخدام الذكاء الاصطناعي والتحديثات.",
+    "pricing.whatsapp.price": "ابتداءً من <strong>£350</strong> للإعداد + <strong>£60</strong> شهريًا",
+    "pricing.whatsapp.text": "رقم واتساب واحد مع الاستضافة واستخدام الذكاء الاصطناعي والصيانة. يشمل حتى 2,000 رسالة شهريًا.",
+    "pricing.website.price": "ابتداءً من <strong>£350</strong> للموقع",
+    "pricing.website.text": "تصميم وتطوير حتى خمس صفحات. النطاق والاستضافة غير مشمولين.",
+
+    "plan.title": "تقدير التكلفة",
+    "plan.clear": "مسح",
+    "plan.empty": "اختر خدمة للبدء.",
+    "plan.setup": "تكلفة لمرة واحدة",
+    "plan.monthly": "التكلفة الشهرية",
+    "plan.note": "سنتفق معك على نطاق العمل والسعر النهائي قبل البدء.",
+
+    "contact.title": "لنتحدث عن مشروعك",
+    "contact.text": "أخبرنا بما تريد بناءه وكيف سيستخدمه عملاؤك، وسنناقش معك نطاق العمل والسعر.",
+    "contact.email": "البريد الإلكتروني",
+    "contact.phone": "واتساب / هاتف",
+    "contact.location": "الموقع",
+    "contact.place": "فاماغوستا، شمال قبرص",
+
+    "quote.request": "اطلب عرض سعر",
+    "quote.close": "إغلاق طلب عرض السعر",
+    "quote.message": "رسالتك",
+    "quote.note": "عدّل طلبك هنا، ثم أرسله عبر واتساب أو تطبيق البريد الإلكتروني.",
+    "quote.copy": "نسخ"
+  };
+
   const root = document.documentElement;
   const description = document.querySelector('meta[name="description"]');
   const toggle = document.querySelector(".lang-toggle");
@@ -112,38 +211,67 @@
     })]))
   };
 
+  const translations = {tr, ar};
+  // The label of the button that switches to each language.
+  const switchLabels = {en: "Switch to English", tr: "Türkçe’ye geç", ar: "التبديل إلى العربية"};
   let lang = "en";
+  let local = "tr"; // The language the button offers next to English.
+
+  function updateToggle() {
+    // The button names the language it switches to.
+    const next = lang === "en" ? local : "en";
+    toggle.textContent = next.toUpperCase();
+    toggle.lang = next;
+    toggle.setAttribute("aria-label", switchLabels[next]);
+  }
 
   function apply(next) {
-    lang = next === "tr" ? "tr" : "en";
-    const turkish = lang === "tr";
+    lang = Object.hasOwn(translations, next) ? next : "en";
+    if (lang !== "en") local = lang;
+    const words = translations[lang];
     root.lang = lang;
-    document.title = turkish ? tr["meta.title"] : english.title;
-    description.content = turkish ? tr["meta.description"] : english.description;
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = words ? words["meta.title"] : english.title;
+    description.content = words ? words["meta.description"] : english.description;
     for (const node of textNodes) {
-      node.innerHTML = turkish ? tr[node.dataset.i18n] : english.text.get(node);
+      node.innerHTML = words ? words[node.dataset.i18n] : english.text.get(node);
     }
     for (const [node, pairs] of english.attrs) {
-      for (const {attr, key, value} of pairs) node.setAttribute(attr, turkish ? tr[key] : value);
+      for (const {attr, key, value} of pairs) node.setAttribute(attr, words ? words[key] : value);
     }
-    // The button names the language it switches to.
-    toggle.textContent = turkish ? "EN" : "TR";
-    toggle.lang = turkish ? "en" : "tr";
-    toggle.setAttribute("aria-label", turkish ? "Switch to English" : "Türkçe’ye geç");
-    try { localStorage.setItem("arvioflo-lang", lang); } catch {}
+    updateToggle();
     document.dispatchEvent(new CustomEvent("arvio:langchange", {detail: lang}));
   }
 
   window.arvioI18n = {
     get lang() { return lang; },
-    // Pick the English or Turkish version of a string written in the scripts.
-    t: (en, trText) => lang === "tr" ? trText : en
+    // Pick the version of a string written in the scripts.
+    t: (en, trText, arText) => ({tr: trText, ar: arText})[lang] ?? en
   };
 
-  toggle.addEventListener("click", () => apply(lang === "tr" ? "en" : "tr"));
+  // The device's time zone tells us the country. Unlike an IP address, a VPN does not change it.
+  const country = {
+    "Asia/Riyadh": "SA", "Asia/Aden": "YE", "Asia/Damascus": "SY", "Asia/Beirut": "LB",
+    "Asia/Amman": "JO", "Asia/Gaza": "PS", "Asia/Hebron": "PS", "Asia/Baghdad": "IQ",
+    "Africa/Cairo": "EG", "Asia/Muscat": "OM", "Asia/Dubai": "AE", "Asia/Qatar": "QA",
+    "Asia/Kuwait": "KW", "Asia/Bahrain": "BH"
+  }[Intl.DateTimeFormat().resolvedOptions().timeZone];
+
+  toggle.addEventListener("click", () => {
+    apply(lang === "en" ? local : "en");
+    try { localStorage.setItem("arvioflo-lang-choice", lang); } catch {}
+  });
 
   let saved = null;
-  try { saved = localStorage.getItem("arvioflo-lang"); } catch {}
+  try {
+    saved = localStorage.getItem("arvioflo-lang-choice");
+    // The old key also stored English for people who never chose it, so only trust Turkish.
+    if (!saved && localStorage.getItem("arvioflo-lang") === "tr") saved = "tr";
+  } catch {}
   const requested = new URLSearchParams(location.search).get("lang");
-  apply(requested || saved || "en");
+  const opensInArabic = ARABIC_COUNTRIES.includes(country);
+  const offersArabic = opensInArabic || ARABIC_BUTTON_COUNTRIES.includes(country);
+  const browserIsArabic = /^ar\b/i.test(navigator.language);
+  if (offersArabic) local = "ar";
+  apply(requested || saved || (opensInArabic || (offersArabic && browserIsArabic) ? "ar" : "en"));
 })();

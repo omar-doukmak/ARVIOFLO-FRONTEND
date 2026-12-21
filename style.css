@@ -399,3 +399,41 @@ footer {padding-bottom:96px}
   .cust-lang span {width:100%;text-align:center;margin:0 0 4px}
   .wa-float {width:56px;height:56px}
 }
+
+/* Arabic: system Arabic fonts, joined letters, and a mirrored layout. The demo scene
+   keeps its left-to-right geometry; only the text inside it runs right to left. */
+:lang(ar) {letter-spacing:0!important}
+[dir=rtl]:root {--serif:"Segoe UI","Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+[dir=rtl] body {font-family:"DM Sans","Segoe UI","Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+[dir=rtl] :is(h1,h2) {font-weight:700;line-height:1.35}
+[dir=rtl] h1 {font-size:min(4.6vw,76px)}
+[dir=rtl] h2 {font-size:clamp(34px,3.4vw,56px)}
+[dir=rtl] .scene::before {left:0}
+[dir=rtl] h1 em {font-style:normal;font-weight:700}
+[dir=rtl] .rates strong {unicode-bidi:isolate;direction:ltr}
+[dir=rtl] .wa-float {right:auto;left:clamp(16px,2vw,28px)}
+[dir=rtl] .button svg {transform:scaleX(-1)}
+[dir=rtl] :is(.contact-link,.quote-actions a) svg {transform:rotate(-135deg)}
+[dir=rtl] .modes {right:auto;left:74.25%;transform:translateX(-50%)}
+[dir=rtl] .print {direction:rtl;text-align:right}
+[dir=rtl] :is(.chat-head,.citation,.choices,.cust-lang) {direction:rtl}
+[dir=rtl] .chat-head .wa-badge {margin-left:0;margin-right:auto}
+[dir=rtl] #excerpt button {right:auto;left:0}
+[dir=rtl] .plan li {padding-left:0;padding-right:1.7em}
+[dir=rtl] .plan li::before {left:auto;right:.1em}
+[dir=rtl] #quote h2 {padding-right:0;padding-left:30px}
+[dir=rtl] .close-quote {right:auto;left:12px}
+[dir=rtl] .copy-request {margin-left:0;margin-right:auto}
+@media (max-width:960px) {
+  [dir=rtl] h1 {font-size:clamp(44px,8vw,68px)}
+}
+@media (max-width:740px) {
+  [dir=rtl] .modes {left:auto;transform:none}
+  [dir=rtl] .intro {text-align:right}
+  [dir=rtl] h1 {font-size:min(11.5vw,58px)}
+  [dir=rtl] .steps li {padding-left:0;padding-right:38px}
+  [dir=rtl] .steps li::before {left:auto;right:0}
+}
+@media (max-width:480px) {
+  [dir=rtl] .copy-request {margin:0}
+}
