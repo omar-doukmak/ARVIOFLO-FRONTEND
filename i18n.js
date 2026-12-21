@@ -9,6 +9,10 @@ const ARABIC_COUNTRIES = ["SA", "YE", "SY", "LB", "JO", "PS", "IQ", "EG", "OM"];
 // Countries with an Arabic button where the site opens in English, unless the
 // visitor's browser is set to Arabic.
 const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
+// Prices only show to visitors on Cyprus time. Everyone else is asked to request a
+// quote. Windows shares one zone between Cyprus, Greece and Romania, and browsers can
+// report it as Bucharest or Athens, so those are listed too or Cyprus PCs lose the prices.
+const PRICE_TIME_ZONES = ["Asia/Nicosia", "Asia/Famagusta", "Europe/Nicosia", "Europe/Bucharest", "Europe/Athens"];
 
 (() => {
   const tr = {
@@ -194,7 +198,38 @@ const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
     "quote.copy": "نسخ"
   };
 
+  // Replaces the texts about prices where prices are hidden.
+  const quoteTexts = {
+    en: {
+      "nav.pricing": "Get a quote",
+      "hero.pricing": "Get a quote",
+      "pricing.title": "Get a quote",
+      "pricing.note": "Choose the services you’re interested in and we’ll send you a price.",
+      "plan.title": "Your selection"
+    },
+    tr: {
+      "nav.pricing": "Teklif alın",
+      "hero.pricing": "Teklif alın",
+      "pricing.title": "Teklif alın",
+      "pricing.note": "İlgilendiğiniz hizmetleri seçin, size fiyat gönderelim.",
+      "plan.title": "Seçiminiz"
+    },
+    ar: {
+      "nav.pricing": "عرض سعر",
+      "hero.pricing": "اطلب عرض سعر",
+      "pricing.title": "اطلب عرض سعر",
+      "pricing.note": "اختر الخدمات التي تهمك وسنرسل لك السعر.",
+      "plan.title": "اختياراتك"
+    }
+  };
+
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const params = new URLSearchParams(location.search);
+  // ?prices=hide previews the version without prices from Cyprus.
+  const showPrices = PRICE_TIME_ZONES.includes(timeZone) && params.get("prices") !== "hide";
+
   const root = document.documentElement;
+  root.classList.toggle("no-prices", !showPrices);
   const description = document.querySelector('meta[name="description"]');
   const toggle = document.querySelector(".lang-toggle");
   const textNodes = [...document.querySelectorAll("[data-i18n]")];
@@ -228,16 +263,16 @@ const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
   function apply(next) {
     lang = Object.hasOwn(translations, next) ? next : "en";
     if (lang !== "en") local = lang;
-    const words = translations[lang];
+    const words = showPrices ? translations[lang] : {...translations[lang], ...quoteTexts[lang]};
     root.lang = lang;
     root.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = words ? words["meta.title"] : english.title;
-    description.content = words ? words["meta.description"] : english.description;
+    document.title = words?.["meta.title"] ?? english.title;
+    description.content = words?.["meta.description"] ?? english.description;
     for (const node of textNodes) {
-      node.innerHTML = words ? words[node.dataset.i18n] : english.text.get(node);
+      node.innerHTML = words?.[node.dataset.i18n] ?? english.text.get(node);
     }
     for (const [node, pairs] of english.attrs) {
-      for (const {attr, key, value} of pairs) node.setAttribute(attr, words ? words[key] : value);
+      for (const {attr, key, value} of pairs) node.setAttribute(attr, words?.[key] ?? value);
     }
     updateToggle();
     document.dispatchEvent(new CustomEvent("arvio:langchange", {detail: lang}));
@@ -245,6 +280,7 @@ const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
 
   window.arvioI18n = {
     get lang() { return lang; },
+    showPrices,
     // Pick the version of a string written in the scripts.
     t: (en, trText, arText) => ({tr: trText, ar: arText})[lang] ?? en
   };
@@ -255,7 +291,7 @@ const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
     "Asia/Amman": "JO", "Asia/Gaza": "PS", "Asia/Hebron": "PS", "Asia/Baghdad": "IQ",
     "Africa/Cairo": "EG", "Asia/Muscat": "OM", "Asia/Dubai": "AE", "Asia/Qatar": "QA",
     "Asia/Kuwait": "KW", "Asia/Bahrain": "BH"
-  }[Intl.DateTimeFormat().resolvedOptions().timeZone];
+  }[timeZone];
 
   toggle.addEventListener("click", () => {
     apply(lang === "en" ? local : "en");
@@ -268,7 +304,7 @@ const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
     // The old key also stored English for people who never chose it, so only trust Turkish.
     if (!saved && localStorage.getItem("arvioflo-lang") === "tr") saved = "tr";
   } catch {}
-  const requested = new URLSearchParams(location.search).get("lang");
+  const requested = params.get("lang");
   const opensInArabic = ARABIC_COUNTRIES.includes(country);
   const offersArabic = opensInArabic || ARABIC_BUTTON_COUNTRIES.includes(country);
   const browserIsArabic = /^ar\b/i.test(navigator.language);
