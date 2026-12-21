@@ -6,7 +6,7 @@ const modes = {
   hotel: ["checkin", "breakfast", "parking"],
   realestate: ["viewing", "rent", "deposit"]
 };
-const i18n = window.arvioI18n ?? {lang: "en", t: en => en};
+const i18n = window.arvioI18n ?? {lang: "en", showPrices: true, t: en => en};
 const t = i18n.t;
 
 // The chat header shows a fictional WhatsApp business for each demo.
@@ -489,9 +489,12 @@ function estimate() {
   find(".line-items").hidden = empty;
   find(".line-items").replaceChildren(...selected.map((input,index) => {
     const row = document.createElement("li");
-    const price = document.createElement("span");
-    price.textContent = gbp.format(input.dataset.setup);
-    row.append(names[index],price);
+    row.append(names[index]);
+    if (i18n.showPrices) {
+      const price = document.createElement("span");
+      price.textContent = gbp.format(input.dataset.setup);
+      row.append(price);
+    }
     return row;
   }));
   const setupTotal = find("#setup-total");
@@ -506,7 +509,11 @@ function estimate() {
   }
   find("#monthly-total").textContent = monthly ? gbp.format(monthly) : "—";
   const list = names.map(name => "• " + name).join("\n");
-  estimateText = t(
+  estimateText = !i18n.showPrices ? t(
+    `Hi Arvioflo, could you send me a quote for the following?\n\n${list}\n\nWhat details do you need from me?`,
+    `Merhaba Arvioflo, aşağıdakiler için teklif alabilir miyim?\n\n${list}\n\nBenden hangi bilgilere ihtiyacınız var?`,
+    `مرحبًا Arvioflo، هل يمكنكم إرسال عرض سعر لما يلي؟\n\n${list}\n\nما التفاصيل التي تحتاجونها مني؟`
+  ) : t(
     `Hi Arvioflo, could you send me a quote for the following?\n\n${list}\n\nI saw a starting estimate of ${gbp.format(setup)}${monthly ? ` plus ${gbp.format(monthly)} per month` : ""}. What details do you need from me?`,
     `Merhaba Arvioflo, aşağıdakiler için teklif alabilir miyim?\n\n${list}\n\nBaşlangıç tahmini olarak ${gbp.format(setup)}${monthly ? ` + aylık ${gbp.format(monthly)}` : ""} gördüm. Benden hangi bilgilere ihtiyacınız var?`,
     isolatePrices(`مرحبًا Arvioflo، هل يمكنكم إرسال عرض سعر لما يلي؟\n\n${list}\n\nرأيت تقديرًا مبدئيًا قدره ${gbp.format(setup)}${monthly ? ` بالإضافة إلى ${gbp.format(monthly)} شهريًا` : ""}. ما التفاصيل التي تحتاجونها مني؟`, "ar")

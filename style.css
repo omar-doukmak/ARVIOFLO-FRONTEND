@@ -437,3 +437,6 @@ footer {padding-bottom:96px}
 @media (max-width:480px) {
   [dir=rtl] .copy-request {margin:0}
 }
+
+/* Outside Cyprus the prices are hidden and visitors request a quote instead. */
+.no-prices :is(.rates [data-i18n$=".price"],.plan dl) {display:none}
