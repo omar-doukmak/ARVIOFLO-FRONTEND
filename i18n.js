@@ -249,25 +249,15 @@ const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
     t: (en, trText, arText) => ({tr: trText, ar: arText})[lang] ?? en
   };
 
-  // Cloudflare reports the visitor's country at this address when its proxy is on.
-  // Without it, the device's time zone is a good stand-in.
-  async function findCountry() {
-    try {
-      const reply = await fetch("/cdn-cgi/trace", {cache: "no-store", signal: AbortSignal.timeout(2000)});
-      const country = reply.ok && (await reply.text()).match(/^loc=([A-Z]{2})$/m)?.[1];
-      if (country) return country;
-    } catch {}
-    return {
-      "Asia/Riyadh": "SA", "Asia/Aden": "YE", "Asia/Damascus": "SY", "Asia/Beirut": "LB",
-      "Asia/Amman": "JO", "Asia/Gaza": "PS", "Asia/Hebron": "PS", "Asia/Baghdad": "IQ",
-      "Africa/Cairo": "EG", "Asia/Muscat": "OM", "Asia/Dubai": "AE", "Asia/Qatar": "QA",
-      "Asia/Kuwait": "KW", "Asia/Bahrain": "BH"
-    }[Intl.DateTimeFormat().resolvedOptions().timeZone];
-  }
+  // The device's time zone tells us the country. Unlike an IP address, a VPN does not change it.
+  const country = {
+    "Asia/Riyadh": "SA", "Asia/Aden": "YE", "Asia/Damascus": "SY", "Asia/Beirut": "LB",
+    "Asia/Amman": "JO", "Asia/Gaza": "PS", "Asia/Hebron": "PS", "Asia/Baghdad": "IQ",
+    "Africa/Cairo": "EG", "Asia/Muscat": "OM", "Asia/Dubai": "AE", "Asia/Qatar": "QA",
+    "Asia/Kuwait": "KW", "Asia/Bahrain": "BH"
+  }[Intl.DateTimeFormat().resolvedOptions().timeZone];
 
-  let chosen = false;
   toggle.addEventListener("click", () => {
-    chosen = true;
     apply(lang === "en" ? local : "en");
     try { localStorage.setItem("arvioflo-lang-choice", lang); } catch {}
   });
@@ -279,16 +269,9 @@ const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
     if (!saved && localStorage.getItem("arvioflo-lang") === "tr") saved = "tr";
   } catch {}
   const requested = new URLSearchParams(location.search).get("lang");
-  const preset = requested || saved;
-  apply(preset || "en");
-
-  findCountry().then(country => {
-    const opensInArabic = ARABIC_COUNTRIES.includes(country);
-    if (!opensInArabic && !ARABIC_BUTTON_COUNTRIES.includes(country)) return;
-    if (lang === "tr") return;
-    local = "ar";
-    const browserIsArabic = /^ar\b/i.test(navigator.language);
-    if (!preset && !chosen && (opensInArabic || browserIsArabic)) apply("ar");
-    else updateToggle();
-  });
+  const opensInArabic = ARABIC_COUNTRIES.includes(country);
+  const offersArabic = opensInArabic || ARABIC_BUTTON_COUNTRIES.includes(country);
+  const browserIsArabic = /^ar\b/i.test(navigator.language);
+  if (offersArabic) local = "ar";
+  apply(requested || saved || (opensInArabic || (offersArabic && browserIsArabic) ? "ar" : "en"));
 })();
