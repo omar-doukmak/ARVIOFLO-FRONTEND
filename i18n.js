@@ -25,10 +25,9 @@ const PRICE_TIME_ZONES = ["Asia/Nicosia", "Asia/Famagusta", "Europe/Nicosia", "E
     "nav.pricing": "Fiyatlar",
     "nav.contact": "İletişim",
 
-    "hero.title": "Yapay zekâ<br>asistanınız<br><em>işinizi tanır.</em>",
+    "hero.title": "Müşterilerinize cevap veren yapay&nbsp;zekâ asistanı",
     "hero.text": "SSS’lerinizi, ürün kılavuzlarınızı ve politikalarınızı müşterilerinizin kaynağından kontrol edebileceği cevaplara dönüştürün.",
     "hero.try": "Demoyu deneyin",
-    "hero.pricing": "Fiyatları görün",
 
     "demo.label": "Müşteri destek cevabı için örnek demo",
     "demo.modes": "Örnek işletme",
@@ -44,24 +43,24 @@ const PRICE_TIME_ZONES = ["Asia/Nicosia", "Asia/Famagusta", "Europe/Nicosia", "E
 
     "process.title": "Nasıl çalışır",
     "process.1.title": "Belgelerinizi paylaşırsınız",
-    "process.1.text": "Ürün özelliklerinizi, şirket bilgilerinizi, SSS’lerinizi ve destek belgelerinizi gönderin. PDF, Word, Excel veya düz metin kabul ediyoruz.",
+    "process.1.text": "SSS’lerinizi ve belgelerinizi PDF, Excel veya düz metin olarak gönderin.",
     "process.2.title": "Asistanı biz kurarız",
-    "process.2.text": "Belgelerinizi düzenler, asistanın nasıl cevap vereceğini ayarlar ve onu markanıza uyarlarız.",
+    "process.2.text": "Nasıl cevap vereceğini ayarlar, markanıza uyarlarız.",
     "process.3.title": "Sisteminize entegre ederiz",
-    "process.3.text": "Küçük bir kod parçası, sohbet penceresini web sitenize ekler ve bilgi bankanıza bağlar.",
+    "process.3.text": "Küçük bir kod parçasıyla web sitenize ekleriz.",
     "process.4.title": "Bakımını biz yaparız",
-    "process.4.text": "Barındırma, izleme ve güncellemeleri biz üstleniriz. Bilgileriniz değiştiğinde bilgi bankasını güncelleriz.",
+    "process.4.text": "Barındırır, izler ve güncel tutarız.",
 
     "services.title": "Neler yapıyoruz",
-    "services.text1": "Arvioflo, Gazimağusa, Kuzey Kıbrıs’ta küçük bir stüdyodur. Web siteleri, yapay zekâ sohbet asistanları ve WhatsApp asistanları geliştiriyoruz.",
-    "services.text2": "Asistanlarımız cevapları kataloglarınızda, ürün kılavuzlarınızda ve SSS’lerinizde bulur. Türkçe, İngilizce, Arapça, Rusça ve diğer dillerde cevap verebilirler.",
+    "services.text1": "Gazimağusa, Kuzey Kıbrıs’ta küçük bir stüdyoyuz.",
+    "services.text2": "Asistanlarımız Türkçe, İngilizce, Arapça, Rusça ve diğer dillerde cevap verebilir.",
     "svc.widget": "Web Sitesi Yapay Zekâ Asistanı",
     "svc.whatsapp": "WhatsApp Yapay Zekâ Asistanı",
     "svc.website": "Web Sitesi",
-    "services.widget": "Sitenize bir sohbet penceresi ekleyin. Ziyaretçileriniz soru sorsun ve cevapları SSS’leriniz, ürün kılavuzlarınız ve politikalarınızla karşılaştırabilsin.",
-    "services.whatsapp": "Müşterileriniz ürünlerinizi, çalışma saatlerinizi veya politikalarınızı WhatsApp’tan sorar ve işletme belgelerinize dayanan cevaplar alır.",
+    "services.widget": "Ziyaretçileriniz sitenizde sorar, cevaplar kendi belgelerinizden gelir.",
+    "services.whatsapp": "Müşterileriniz WhatsApp’tan sorar, aynı şekilde cevap alır.",
     "services.websitesTitle": "Web Siteleri",
-    "services.websites": "Ne sunduğunuzu anlatan, çalışmalarınızı sergileyen ve size ulaşmayı kolaylaştıran mobil uyumlu web siteleri tasarlıyor ve geliştiriyoruz.",
+    "services.websites": "Ne sunduğunuzu gösteren, mobil uyumlu siteler.",
 
     "pricing.title": "Fiyatlar",
     "pricing.note": "Tahmini fiyat görmek için hizmet seçin. Fiyatlar GBP (£) cinsindendir.",
@@ -117,10 +116,9 @@ const PRICE_TIME_ZONES = ["Asia/Nicosia", "Asia/Famagusta", "Europe/Nicosia", "E
     "nav.pricing": "الأسعار",
     "nav.contact": "تواصل معنا",
 
-    "hero.title": "مساعد ذكاء<br>اصطناعي<br><em>يعرف عملك.</em>",
+    "hero.title": "مساعد ذكاء اصطناعي يردّ على عملائك",
     "hero.text": "حوّل الأسئلة الشائعة وأدلة المنتجات والسياسات لديك إلى إجابات يمكن لعملائك التحقق من مصدرها.",
     "hero.try": "جرّب إجابة نموذجية",
-    "hero.pricing": "اطّلع على الأسعار",
 
     "demo.label": "عرض نموذجي لإجابة دعم العملاء",
     "demo.modes": "نشاط تجاري نموذجي",
@@ -139,24 +137,24 @@ const PRICE_TIME_ZONES = ["Asia/Nicosia", "Asia/Famagusta", "Europe/Nicosia", "E
 
     "process.title": "كيف نعمل",
     "process.1.title": "تشاركنا موادك",
-    "process.1.text": "أرسل مواصفات منتجاتك ومعلومات شركتك والأسئلة الشائعة ومستندات الدعم. نقبل ملفات PDF وWord وجداول البيانات والنصوص العادية.",
+    "process.1.text": "أرسل الأسئلة الشائعة ومستنداتك بصيغة PDF أو جداول بيانات أو نصوص عادية.",
     "process.2.title": "نبني المساعد",
-    "process.2.text": "ننظّم مستنداتك، ونضبط طريقة رد المساعد، ونجعله متوافقًا مع هوية علامتك التجارية.",
+    "process.2.text": "نضبط طريقة رده بما يناسب علامتك التجارية.",
     "process.3.title": "نربطه بموقعك",
-    "process.3.text": "يضيف سطر برمجي بسيط نافذة الدردشة إلى موقعك ويربطها بقاعدة معلوماتك.",
+    "process.3.text": "نضيفه إلى موقعك بسطر برمجي بسيط.",
     "process.4.title": "نتولى صيانته",
-    "process.4.text": "نتولى الاستضافة والمتابعة والتحديثات. وعندما تتغير معلوماتك، نحدّث قاعدة المعلومات.",
+    "process.4.text": "نستضيفه ونتابعه ونحدّثه باستمرار.",
 
     "services.title": "ماذا نقدّم",
-    "services.text1": "Arvioflo استوديو صغير في فاماغوستا، شمال قبرص. نصمم المواقع الإلكترونية ومساعدي الدردشة بالذكاء الاصطناعي ومساعدي واتساب.",
-    "services.text2": "يجد مساعدونا الإجابات في كتالوجاتك وأدلة منتجاتك والأسئلة الشائعة لديك، ويمكنهم الرد بالعربية والإنجليزية والتركية والروسية ولغات أخرى.",
+    "services.text1": "نحن استوديو صغير في فاماغوستا، شمال قبرص.",
+    "services.text2": "يمكن لمساعدينا الرد بالعربية والإنجليزية والتركية والروسية ولغات أخرى.",
     "svc.widget": "مساعد ذكاء اصطناعي للموقع",
     "svc.whatsapp": "مساعد ذكاء اصطناعي لواتساب",
     "svc.website": "موقع إلكتروني",
-    "services.widget": "أضف نافذة دردشة إلى موقعك ليطرح الزوار أسئلتهم ويتحققوا من الإجابات بالرجوع إلى الأسئلة الشائعة وأدلة المنتجات والسياسات لديك.",
-    "services.whatsapp": "يسأل عملاؤك عن المنتجات أو ساعات العمل أو السياسات عبر واتساب، ويحصلون على إجابات مأخوذة من مستندات عملك.",
+    "services.widget": "يسأل الزوار في موقعك وتأتيهم الإجابات من مستنداتك.",
+    "services.whatsapp": "يسأل عملاؤك عبر واتساب ويحصلون على إجابات بالطريقة نفسها.",
     "services.websitesTitle": "المواقع الإلكترونية",
-    "services.websites": "نصمم ونطوّر مواقع متوافقة مع الجوال تشرح ما تقدمه، وتعرض أعمالك، وتسهّل التواصل معك.",
+    "services.websites": "مواقع متوافقة مع الجوال تعرض ما تقدمه.",
 
     "work.title": "أعمالنا",
     "work.text": "بعض المساعدين الذين بنيناهم حتى الآن.",
@@ -202,21 +200,18 @@ const PRICE_TIME_ZONES = ["Asia/Nicosia", "Asia/Famagusta", "Europe/Nicosia", "E
   const quoteTexts = {
     en: {
       "nav.pricing": "Get a quote",
-      "hero.pricing": "Get a quote",
       "pricing.title": "Get a quote",
       "pricing.note": "Choose the services you’re interested in and we’ll send you a price.",
       "plan.title": "Your selection"
     },
     tr: {
       "nav.pricing": "Teklif alın",
-      "hero.pricing": "Teklif alın",
       "pricing.title": "Teklif alın",
       "pricing.note": "İlgilendiğiniz hizmetleri seçin, size fiyat gönderelim.",
       "plan.title": "Seçiminiz"
     },
     ar: {
       "nav.pricing": "عرض سعر",
-      "hero.pricing": "اطلب عرض سعر",
       "pricing.title": "اطلب عرض سعر",
       "pricing.note": "اختر الخدمات التي تهمك وسنرسل لك السعر.",
       "plan.title": "اختياراتك"

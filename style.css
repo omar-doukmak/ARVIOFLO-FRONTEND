@@ -1,6 +1,7 @@
 @font-face{font-family:"DM Sans";src:url(assets/dm-sans.woff2) format("woff2");font-weight:400 800;font-display:swap}
-@font-face{font-family:"DM Serif Display";src:url(assets/dm-serif.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"DM Serif Display";src:url(assets/dm-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Anybody";src:url(assets/anybody.woff2) format("woff2");font-weight:800;font-stretch:65% 100%;font-display:swap}
+@font-face{font-family:"Anybody";src:url(assets/anybody-turkish.woff2) format("woff2");font-weight:800;font-stretch:65% 100%;font-display:swap;unicode-range:U+11E-11F,U+130,U+15E-15F}
+@font-face{font-family:"Alexandria";src:url(assets/alexandria-arabic.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+600-6FF,U+200C-200F,U+FB50-FEFF}
 :root {
   color-scheme: dark;
   --bg:#09090b;
@@ -10,7 +11,7 @@
   --white:#fafafa;
   --muted:#b5b5bf;
   --rule:#ffffff29;
-  --serif:"DM Serif Display",Georgia,serif;
+  --display:"Anybody","Arial Black",Arial,sans-serif;
 }
 * {box-sizing:border-box}
 [hidden] {display:none!important}
@@ -26,7 +27,7 @@ svg {width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;str
 .topbar {height:clamp(84px,7.15vw,120px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:clamp(16px,1.27vw,21px);font-weight:500;letter-spacing:-.02em}
 .brand {display:block;flex:none;width:clamp(120px,9.75vw,166px)}
 .brand img {display:block;width:100%;height:auto}
-nav,.contact-link,.button,.actions {display:flex;align-items:center}
+nav,.contact-link,.button {display:flex;align-items:center}
 nav {gap:clamp(36px,4.5vw,75px)}
 nav a {padding-block:12px}
 .top-actions {justify-self:end;display:flex;align-items:center;gap:.7em}
@@ -34,13 +35,13 @@ nav a {padding-block:12px}
 .lang-toggle:hover,.lang-toggle:focus-visible {color:white;border-color:var(--blue)}
 .contact-link {white-space:nowrap;border:1.3px solid var(--blue);border-radius:.56em;gap:.8em;padding:.58em 1.17em}
 .contact-link svg {transform:rotate(-45deg);color:var(--blue);width:1.06em}
-.hero {display:grid;grid-template-columns:37.8% 62.2%;align-items:center;padding-block:clamp(44px,3.5vw,62px) clamp(72px,6.25vw,106px)}
-.intro {position:relative;z-index:1}
-h1,h2 {font-family:var(--serif);font-weight:400}
-h1 {font-size:min(5.48vw,92px);line-height:1;letter-spacing:-.022em;white-space:nowrap}
-h1 em {color:var(--blue);font-weight:400;letter-spacing:-.022em}
-.intro p {font-size:clamp(17px,1.51vw,25px);line-height:1.48;letter-spacing:-.019em;color:#bebec6;max-width:94%;margin:1.7em 0 1.9em;text-wrap:pretty}
-.actions {gap:clamp(22px,2.35vw,42px);font-size:clamp(15px,1.32vw,22px);font-weight:600;letter-spacing:-.02em}
+.hero {display:grid;grid-template-columns:34% 60%;justify-content:space-between;align-items:center;row-gap:clamp(24px,3vw,52px);padding-block:clamp(44px,3.5vw,62px) clamp(72px,6.25vw,106px)}
+.intro {position:relative;z-index:1;align-self:start;padding-top:clamp(0px,2.6vw,44px)}
+h1,h2 {font-family:var(--display);font-weight:800;font-stretch:85%}
+h1 {grid-column:1/-1;font-size:min(7.9vw,130px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+:lang(tr) h1 {font-size:min(7.4vw,128px)}
+.intro p {font-size:clamp(17px,1.51vw,25px);line-height:1.48;letter-spacing:-.019em;color:#bebec6;max-width:94%;margin:0 0 1.5em;text-wrap:pretty}
+.intro .button {font-size:clamp(16px,1.4vw,23px)}
 .button {justify-content:center;gap:1em;background:var(--blue);color:#06131a;font-weight:700;letter-spacing:-.025em;padding:.92em 1.3em;border-radius:.57em;width:fit-content;box-shadow:inset 0 1px 0 #ffffff33}
 .button svg {stroke-width:2}
 .text-link {color:var(--blue);text-decoration:underline;text-underline-offset:.34em;text-decoration-thickness:1px;padding-block:12px}
@@ -237,7 +238,6 @@ footer .brand {width:110px}
 @media (max-width:1150px) and (min-width:961px) {
   .wrap {width:93%}
   .intro p {max-width:97%}
-  .actions {gap:18px}
   .chat {height:83%;top:9%}
   .modes {bottom:calc(100% - 4cqw)}
   .choices button {flex-direction:column;height:54px;gap:4px}
@@ -248,11 +248,12 @@ footer .brand {width:110px}
   .wrap {width:min(90%,800px)}
   .topbar {font-size:15px}
   nav {gap:24px}
-  .hero {grid-template-columns:100%;gap:52px;padding-block:48px 70px}
-  .intro {text-align:center}
-  h1 {font-size:clamp(52px,9.8vw,80px)}
-  .intro p {font-size:20px;max-width:23em;margin:1.4em auto 1.55em}
-  .actions {justify-content:center;font-size:18px;gap:28px}
+  .hero {grid-template-columns:100%;gap:36px;padding-block:40px 70px}
+  .hero h1,.intro {text-align:center;padding-top:0}
+  h1 {font-size:10.6vw}
+  :lang(tr) h1 {font-size:9.2vw}
+  .intro p {font-size:20px;max-width:23em;margin:0 auto 1.4em}
+  .intro .button {margin-inline:auto;font-size:18px}
   #demo {width:100%;max-width:760px;justify-self:center}
   .steps {grid-template-columns:1fr 1fr;gap:36px}
   .split {grid-template-columns:1fr;gap:36px}
@@ -267,11 +268,12 @@ footer .brand {width:110px}
   .lang-toggle {padding:0 .6em}
   nav {grid-column:1/-1;grid-row:2;justify-content:center;gap:12vw;font-size:15px}
   nav a {padding:10px 0}
-  .hero {gap:42px;padding-block:36px 52px}
-  .intro {text-align:left}
-  h1 {font-size:min(13.9vw,68px)}
-  .intro p {font-size:clamp(16px,4.4vw,20px);margin:1.4em 0 1.55em;max-width:25em}
-  .actions {justify-content:flex-start;font-size:clamp(14px,3.95vw,18px);gap:clamp(16px,5vw,30px)}
+  .hero {gap:28px;padding-block:26px 52px}
+  .hero h1,.intro {text-align:start}
+  h1 {font-size:min(17vw,100px);font-stretch:72%}
+  :lang(tr) h1 {font-size:min(14.5vw,86px)}
+  .intro p {font-size:clamp(16px,4.4vw,20px);margin:0 0 1.3em;max-width:25em}
+  .intro .button {margin-inline:0}
   .button {padding:.97em 1.1em;gap:.75em}
   #demo {max-width:465px}
   .modes {position:relative;bottom:auto;right:auto;transform:none;width:fit-content;margin:0 auto 20px;font-size:14px}
@@ -320,8 +322,6 @@ footer .brand {width:110px}
   .contact-info div {flex-direction:column;align-items:flex-start;gap:.2em}
 }
 @media (max-width:370px) {
-  .actions {font-size:13px;gap:13px}
-  .actions .button {padding-inline:.9em}
   .print mark {font-size:3.9cqw}
   .plan dd {font-size:18px}
   .plan h3 {font-size:1.25em}
@@ -403,13 +403,12 @@ footer {padding-bottom:96px}
 /* Arabic: system Arabic fonts, joined letters, and a mirrored layout. The demo scene
    keeps its left-to-right geometry; only the text inside it runs right to left. */
 :lang(ar) {letter-spacing:0!important}
-[dir=rtl]:root {--serif:"Segoe UI","Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans-serif}
+[dir=rtl]:root {--display:"Alexandria","Segoe UI","Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans-serif}
 [dir=rtl] body {font-family:"DM Sans","Segoe UI","Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans-serif}
-[dir=rtl] :is(h1,h2) {font-weight:700;line-height:1.35}
-[dir=rtl] h1 {font-size:min(4.6vw,76px)}
+[dir=rtl] :is(h1,h2) {line-height:1.3}
+[dir=rtl] h1 {font-size:min(7.4vw,128px)}
 [dir=rtl] h2 {font-size:clamp(34px,3.4vw,56px)}
 [dir=rtl] .scene::before {left:0}
-[dir=rtl] h1 em {font-style:normal;font-weight:700}
 [dir=rtl] .rates strong {unicode-bidi:isolate;direction:ltr}
 [dir=rtl] .wa-float {right:auto;left:clamp(16px,2vw,28px)}
 [dir=rtl] .button svg {transform:scaleX(-1)}
@@ -425,12 +424,11 @@ footer {padding-bottom:96px}
 [dir=rtl] .close-quote {right:auto;left:12px}
 [dir=rtl] .copy-request {margin-left:0;margin-right:auto}
 @media (max-width:960px) {
-  [dir=rtl] h1 {font-size:clamp(44px,8vw,68px)}
+  [dir=rtl] h1 {font-size:9.2vw}
 }
 @media (max-width:740px) {
   [dir=rtl] .modes {left:auto;transform:none}
-  [dir=rtl] .intro {text-align:right}
-  [dir=rtl] h1 {font-size:min(11.5vw,58px)}
+  [dir=rtl] h1 {font-size:min(13vw,78px)}
   [dir=rtl] .steps li {padding-left:0;padding-right:38px}
   [dir=rtl] .steps li::before {left:auto;right:0}
 }

@@ -30,8 +30,7 @@
   {"@context":"https://schema.org","@type":"Organization","name":"Arvioflo","url":"https://www.arvioflo.com/","logo":"https://www.arvioflo.com/assets/favicon-192.png","email":"info@arvioflo.com","address":{"@type":"PostalAddress","addressLocality":"Famagusta","addressCountry":"CY"}}
   </script>
   <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="font" href="assets/dm-serif.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="font" href="assets/dm-serif-italic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/anybody.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="i18n.js"></script>
   <script defer src="demo.js"></script>
@@ -70,13 +69,10 @@
   </header>
   <main class="wrap">
     <section class="hero" aria-labelledby="headline">
+      <h1 id="headline" data-i18n="hero.title">AI assistants that answer your customers</h1>
       <div class="intro">
-        <h1 id="headline" data-i18n="hero.title">AI assistants<br>trained on<br><em>your business.</em></h1>
         <p data-i18n="hero.text">Turn your FAQs, product guides, and policies into answers customers can check.</p>
-        <div class="actions">
-          <a class="button" href="#demo" id="try"><span data-i18n="hero.try">Try a sample answer</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="text-link" href="#pricing" data-i18n="hero.pricing">See pricing</a>
-        </div>
+        <a class="button" href="#demo" id="try"><span data-i18n="hero.try">Try a sample answer</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div id="demo" role="region" aria-label="Sample demo of a customer support answer" data-i18n-attr="aria-label:demo.label">
         <div class="modes" role="radiogroup" aria-label="Sample business" data-i18n-attr="aria-label:demo.modes">
@@ -125,22 +121,22 @@
     <section class="block" id="process">
       <h2 data-i18n="process.title">How it works</h2>
       <ol class="steps">
-        <li><h3 data-i18n="process.1.title">You share your materials</h3><p data-i18n="process.1.text">Send your product specs, company information, FAQs, and support documents. We accept PDFs, docs, spreadsheets, or plain text.</p></li>
-        <li><h3 data-i18n="process.2.title">We build the assistant</h3><p data-i18n="process.2.text">We structure your documents, configure how the assistant responds, and tailor it to your brand.</p></li>
-        <li><h3 data-i18n="process.3.title">We integrate it</h3><p data-i18n="process.3.text">A small snippet of code adds the chat widget to your website and connects it to your knowledge base.</p></li>
-        <li><h3 data-i18n="process.4.title">We maintain it</h3><p data-i18n="process.4.text">We handle hosting, monitoring, and updates. When your information changes, we update the knowledge base.</p></li>
+        <li><h3 data-i18n="process.1.title">You share your materials</h3><p data-i18n="process.1.text">Send your FAQs and documents as PDFs, spreadsheets or plain text.</p></li>
+        <li><h3 data-i18n="process.2.title">We build the assistant</h3><p data-i18n="process.2.text">We set how it answers, in your brand’s style.</p></li>
+        <li><h3 data-i18n="process.3.title">We integrate it</h3><p data-i18n="process.3.text">A small code snippet adds it to your website.</p></li>
+        <li><h3 data-i18n="process.4.title">We maintain it</h3><p data-i18n="process.4.text">We host it, monitor it and keep it up to date.</p></li>
       </ol>
     </section>
     <section class="block split" id="services">
       <div>
         <h2 data-i18n="services.title">What we build</h2>
-        <p data-i18n="services.text1">Arvioflo is a small studio in Famagusta, North Cyprus. We build websites, AI chat widgets, and WhatsApp assistants.</p>
-        <p data-i18n="services.text2">Our assistants find answers in your catalogs, product guides, and FAQs. They can reply in English, Turkish, Arabic, Russian, and other languages.</p>
+        <p data-i18n="services.text1">We’re a small studio in Famagusta, North Cyprus.</p>
+        <p data-i18n="services.text2">Our assistants reply in English, Turkish, Arabic, Russian and other languages.</p>
       </div>
       <dl class="services">
-        <div><dt data-i18n="svc.widget">Website AI Assistant Widget</dt><dd data-i18n="services.widget">Add a chat widget to your site so visitors can ask questions and check the answers against your FAQs, product guides, and policies.</dd></div>
-        <div><dt data-i18n="svc.whatsapp">WhatsApp AI Assistant</dt><dd data-i18n="services.whatsapp">Customers can ask about products, opening hours, or policies in WhatsApp and get answers drawn from your business documents.</dd></div>
-        <div><dt data-i18n="services.websitesTitle">Websites</dt><dd data-i18n="services.websites">We design and build mobile-friendly websites that explain what you offer, showcase your work, and make it easy to get in touch.</dd></div>
+        <div><dt data-i18n="svc.widget">Website AI Assistant Widget</dt><dd data-i18n="services.widget">Visitors ask on your website and get answers from your own documents.</dd></div>
+        <div><dt data-i18n="svc.whatsapp">WhatsApp AI Assistant</dt><dd data-i18n="services.whatsapp">Customers ask on WhatsApp and get the same kind of answers.</dd></div>
+        <div><dt data-i18n="services.websitesTitle">Websites</dt><dd data-i18n="services.websites">Mobile-friendly sites that show what you offer.</dd></div>
       </dl>
     </section>
     <section class="block split" id="work">
