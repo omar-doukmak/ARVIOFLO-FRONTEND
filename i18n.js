@@ -2,13 +2,17 @@
 
 // English is the text written in index.html. The header button switches between
 // English and one local language: Arabic in Arabic-speaking countries, Turkish
-// everywhere else. A choice made with the button is remembered on this device.
+// everywhere else. The site opens in English except in the countries below. A choice
+// made with the button is remembered on this device.
 
 // Countries where the site opens in Arabic.
 const ARABIC_COUNTRIES = ["SA", "YE", "SY", "LB", "JO", "PS", "IQ", "EG", "OM"];
 // Countries with an Arabic button where the site opens in English, unless the
 // visitor's browser is set to Arabic.
 const ARABIC_BUTTON_COUNTRIES = ["AE", "QA", "KW", "BH"];
+// Countries where the site opens in Turkish. Devices in North Cyprus set to Istanbul
+// time count as Turkey too.
+const TURKISH_COUNTRIES = ["TR"];
 // Prices only show to visitors on Cyprus time. Everyone else is asked to request a
 // quote. Windows shares one zone between Cyprus, Greece and Romania, and browsers can
 // report it as Bucharest or Athens, so those are listed too or Cyprus PCs lose the prices.
@@ -290,7 +294,8 @@ const PRICE_TIME_ZONES = ["Asia/Nicosia", "Asia/Famagusta", "Europe/Nicosia", "E
     "Asia/Riyadh": "SA", "Asia/Aden": "YE", "Asia/Damascus": "SY", "Asia/Beirut": "LB",
     "Asia/Amman": "JO", "Asia/Gaza": "PS", "Asia/Hebron": "PS", "Asia/Baghdad": "IQ",
     "Africa/Cairo": "EG", "Asia/Muscat": "OM", "Asia/Dubai": "AE", "Asia/Qatar": "QA",
-    "Asia/Kuwait": "KW", "Asia/Bahrain": "BH"
+    "Asia/Kuwait": "KW", "Asia/Bahrain": "BH",
+    "Europe/Istanbul": "TR", "Asia/Istanbul": "TR", "Turkey": "TR"
   }[timeZone];
 
   toggle.addEventListener("click", () => {
@@ -309,5 +314,8 @@ const PRICE_TIME_ZONES = ["Asia/Nicosia", "Asia/Famagusta", "Europe/Nicosia", "E
   const offersArabic = opensInArabic || ARABIC_BUTTON_COUNTRIES.includes(country);
   const browserIsArabic = /^ar\b/i.test(navigator.language);
   if (offersArabic) local = "ar";
-  apply(requested || saved || (opensInArabic || (offersArabic && browserIsArabic) ? "ar" : "en"));
+  let initial = "en";
+  if (opensInArabic || (offersArabic && browserIsArabic)) initial = "ar";
+  else if (TURKISH_COUNTRIES.includes(country)) initial = "tr";
+  apply(requested || saved || initial);
 })();
